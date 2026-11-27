@@ -169,6 +169,14 @@ def test_validation_case_cache_shares_fair_cycle_cases_across_architecture_confi
                                                           "min_green_share": .25}}
     signature = evaluation.case_signature(graph_config, controller, "balanced", 31001)
     assert evaluation.case_signature(local_config, controller, "balanced", 31001) == signature
+    for key, value in (("benchmark_mode", True), ("cycle_time_s", 70),
+                       ("min_green_share", .3)):
+        changed = copy.deepcopy(graph_config)
+        changed["environment"][key] = value
+        assert evaluation.case_signature(changed, controller, "balanced", 31001) != signature
+    monkeypatch.setattr(evaluation, "IMPLEMENTATION_FILES", ())
+    assert evaluation.case_signature(graph_config, controller, "balanced", 31001) != signature
+    monkeypatch.undo()
     calls = []
 
     def fake_run_case(config, controller_spec, scenario, seed, output, timeout_s):
@@ -637,11 +645,16 @@ def test_holdout_resumes_atomic_case_ledger_with_two_workers(tmp_path, monkeypat
                     on_result(row)
         return rows, {"workers": workers, "cases": len(rows)}
 
+    monkeypatch.setattr(mappo_campaign, "case_signature", lambda *args: "implementation-v1")
     monkeypatch.setattr(mappo_campaign, "evaluate_cases", fake_evaluate)
     output = tmp_path / "holdout"
     first = mappo_campaign.run_holdout(config, frozen_path, output, max_seconds=.08)
     assert first["status"] == "incomplete"
     assert 0 < first["completed_cases"] < first["requested_cases"]
+    monkeypatch.setattr(mappo_campaign, "case_signature", lambda *args: "implementation-v2")
+    with pytest.raises(ValueError, match="changed configuration"):
+        mappo_campaign.run_holdout(config, frozen_path, output, resume=True)
+    monkeypatch.setattr(mappo_campaign, "case_signature", lambda *args: "implementation-v1")
     second = mappo_campaign.run_holdout(config, frozen_path, output,
                                         max_seconds=20., resume=True)
     assert second["status"] == "complete"

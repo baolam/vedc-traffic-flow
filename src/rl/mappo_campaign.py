@@ -309,7 +309,10 @@ def run_holdout(config, frozen_path, output, max_seconds=9000, resume=False):
                   "frozen_sha256": frozen_hash,
                   "baseline_sha256": frozen["baseline_sha256"],
                   "sumo_sha256": frozen["frozen_environment"]["sumo_sha256"],
-                  "protocol": GRAPH_MAPPO_PROTOCOL}
+                  "protocol": GRAPH_MAPPO_PROTOCOL,
+                  "evaluation_signature": case_signature(
+                      config, {"type": "fair_cycle"}, next(iter(RESEARCH_SCENARIOS)),
+                      GRAPH_MAPPO_SEED_SPLITS["holdout"][0])}
     config_path = output / "config.json"
     if config_path.exists() and json.loads(config_path.read_text(encoding="utf-8")) != run_config:
         raise ValueError("Cannot resume holdout with changed configuration or selected actors")

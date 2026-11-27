@@ -30,6 +30,7 @@ IMPLEMENTATION_FILES = (
     "src/rl/sumo_env.py", "src/rl/benchmark.py", "src/rl/evaluation.py",
     "src/rl/mappo_campaign.py",
     "src/simulation/build_network.py", "src/simulation/runtime.py",
+    "contracts/benchmark.py", "src/benchmark/demand.py", "src/control/phase_dqn.py",
 )
 _PROCESS_START_LOCK = threading.Lock()
 
@@ -82,7 +83,8 @@ def case_signature(config, controller, scenario, seed):
     environment = config["environment"]
     effective_environment = {key: environment.get(key, default) for key, default in (
         ("topology_path", None), ("network_path", None), ("demand_s", 1800), ("drain_s", 600),
-        ("intensity", 1.0), ("wait_penalty_lambda", 0.0))}
+        ("intensity", 1.0), ("wait_penalty_lambda", 0.0), ("benchmark_mode", False),
+        ("cycle_time_s", None), ("min_green_share", None))}
     if not effective_environment["topology_path"] or not effective_environment["network_path"]:
         raise ValueError("Evaluation requires topology and network paths")
     controller_identity = {key: controller[key] for key in ("type", "parameters") if key in controller}

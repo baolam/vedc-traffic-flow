@@ -19,9 +19,12 @@ def run_case(config, controller, scenario, seed, output):
         policy.reset()
         environment = {key: value for key, value in config["environment"].items()
                        if key in ("topology_path", "network_path", "demand_s", "drain_s", "intensity",
-                                  "trace", "wait_penalty_lambda")}
+                                  "trace", "wait_penalty_lambda", "benchmark_mode", "check_every")}
         runtime = SumoRuntime(**environment, output=output, scenario=scenario, seed=seed)
-        if controller["type"] in ("shared_dqn", "fair_cycle_rl", "graph_mappo", "local_mappo"):
+        if controller["type"] in ("shared_dqn", "fair_cycle_rl", "phase_dqn",
+                                  "graph_mappo", "local_mappo", "phase_dqn_unified",
+                                  "shared_dqn_unified", "presslight_unified", "fair_cycle_unified",
+                                  "graph_mappo_unified", "local_mappo_unified"):
             for key in ("network_sha256", "topology_sha256"):
                 if policy.artifact["provenance"][key] != runtime.metadata[key]:
                     raise ValueError(f"Model {key} mismatch")
@@ -34,10 +37,10 @@ def run_case(config, controller, scenario, seed, output):
         done = False
         while not done:
             actions = {}
+            commands=policy.compute_commands(runtime.telemetry,runtime.topology,current_time_s=runtime.time)
             for node in runtime.topology["nodes"]:
                 nid = node["node_id"]
-                cmd = policy.compute_command(nid, runtime.telemetry[nid], runtime.topology,
-                                             network_state=runtime.telemetry, current_time_s=runtime.time)
+                cmd = commands[nid]
                 if cmd is None or cmd["controller"] != controller["type"]:
                     raise ValueError("Requested controller did not execute")
                 actions[nid] = [p["phase_id"] for p in node["phases"]].index(cmd["target_phase_id"])
