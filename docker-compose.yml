@@ -38,6 +38,7 @@ services:
       - MQTT_PORT=1883
       - API_HOST=${API_HOST:-0.0.0.0}
       - API_PORT=${API_PORT:-8000}
+      - MANUAL_OVERRIDE_HOLD_S=${MANUAL_OVERRIDE_HOLD_S:-15}
       - EDGEFLOW_TOPOLOGY=${EDGEFLOW_TOPOLOGY:-four_intersection_v1}
       - EDGEFLOW_CONTROLLER=${EDGEFLOW_CONTROLLER:-max_pressure}
     depends_on:
@@ -45,10 +46,11 @@ services:
         condition: service_healthy
     volumes:
       - ./contracts:/contracts
+      - ./services/api:/app
       - ./src:/app/src
       - ./output:/app/output
       - ./artifacts:/app/artifacts
-      - ./services/api/main.py:/app/main.py
+      - ./data:/data
     profiles:
       - simulation
       - vision
@@ -71,11 +73,22 @@ services:
       - EDGEFLOW_TOPOLOGY=${EDGEFLOW_TOPOLOGY:-four_intersection_v1}
       - EDGEFLOW_CONTROLLER=${EDGEFLOW_CONTROLLER:-max_pressure}
       - RL_MODEL_PATH=${RL_MODEL_PATH:-}
+      # Dashboard "Apply Policy" switches the running controller through the API (empty = off)
+      - CONTROL_POLICY_URL=${CONTROL_POLICY_URL:-http://api:8000/api/v1/control/policy}
+      # Dashboard phase override: seconds the forced phase stays green (api reads the same value)
+      - MANUAL_OVERRIDE_HOLD_S=${MANUAL_OVERRIDE_HOLD_S:-15}
+      # Fairness guard (services/graph-control/fairness_guard.py): no road starves whatever the controller
+      - FAIRNESS_GUARD=${FAIRNESS_GUARD:-true}
+      - FAIRNESS_MAX_RED_S=${FAIRNESS_MAX_RED_S:-60}
+      - FAIRNESS_OWED_AFTER_S=${FAIRNESS_OWED_AFTER_S:-30}
+      # Blocked-lane detection; 0 = off (open-loop video demo: its cars ignore our lights)
+      - FAIRNESS_STUCK_AFTER_S=${FAIRNESS_STUCK_AFTER_S:-15}
     depends_on:
       mqtt:
         condition: service_healthy
     volumes:
       - ./contracts:/contracts
+      - ./src:/app/src
       - ./models:/models:ro
     profiles:
       - simulation
@@ -126,6 +139,9 @@ services:
         condition: service_healthy
     volumes:
       - ./contracts:/contracts
+      - ./data:/data
+    ports:
+      - "8080:8080"
     profiles:
       - vision
       - dev
@@ -143,15 +159,19 @@ services:
       - LOG_LEVEL=${LOG_LEVEL:-INFO}
       - MQTT_HOST=mqtt
       - MQTT_PORT=1883
+      - PYTHONPATH=/app:/contracts:/app/contracts:/
     depends_on:
       mqtt:
         condition: service_healthy
     volumes:
       - ./contracts:/contracts
+      - ./contracts:/app/contracts
+      - ./src:/app/src
+    # Not in "hardware": the real ESP32 J1/J2 answer the commands there, and this virtual actuator
+    # would ACK the same commands a second time.
     profiles:
       - simulation
       - vision
-      - hardware
       - dev
 
   dashboard:
@@ -164,10 +184,17 @@ services:
       - "3000:3000"
     environment:
       - REACT_APP_API_URL=http://localhost:8000
+      # ./src is bind-mounted from the host; the dev server's default inotify-based watcher often
+      # never sees changes made from outside the container over Docker Desktop's bind-mount layer
+      # (Windows/Mac), so edits silently don't hot-reload. Polling always works, at the cost of a
+      # bit of CPU.
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
     depends_on:
       - api
     volumes:
       - ./services/dashboard/src:/app/src
+      - ./services/dashboard/public:/app/public
     profiles:
       - simulation
       - vision

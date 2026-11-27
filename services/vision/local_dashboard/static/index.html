@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EdgeFlow AI — Vision Local Console</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="rig">
+    <!-- Top Command Header -->
+    <header class="nameplate">
+      <div class="nameplate-brand">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h5l3 7 4-14 3 7h5"/>
+          </svg>
+        </div>
+        <div class="nameplate-titles">
+          <span class="brand">EdgeFlow AI</span>
+          <span class="unit">Vision Perception Node &bull; On-Device Local Console</span>
+        </div>
+      </div>
+
+      <div class="nameplate-center">
+        <div class="node-badge" title="Mã nút giao nhận diện">
+          <span class="badge-label">NÚT GIAO</span>
+          <span id="node-id-label" class="badge-value">--</span>
+        </div>
+        <div id="status-pill" class="pill neutral" title="Trạng thái dịch vụ thị giác">
+          <span class="pulse-beacon"></span>
+          <span class="status-text">Đang kết nối...</span>
+        </div>
+      </div>
+
+      <div class="nameplate-actions">
+        <div class="last-sync">
+          <span class="sync-label">Cập nhật lúc</span>
+          <span id="status-time" class="sync-time mono">--:--:--</span>
+        </div>
+        <button id="btn-theme-toggle" class="btn-icon" title="Chuyển đổi giao diện Sáng / Tối">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Switchbank -->
+    <nav class="switchbank" role="tablist">
+      <button class="switch active" data-tab="live" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        <span>Trực tiếp & Giám sát</span>
+      </button>
+      <button class="switch" data-tab="history" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        <span>Lịch sử dữ liệu (On-Device DB)</span>
+      </button>
+      <button class="switch" data-tab="roi" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        <span>Hiệu chỉnh vùng nhận diện (ROI)</span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: LIVE MONITORING -->
+      <section id="tab-live" class="tab-panel active" role="tabpanel">
+        <div class="live-layout">
+          <!-- Main Camera View Column -->
+          <div class="camera-col">
+            <!-- Camera Occlusion & Tamper Alert Banner -->
+            <div id="camera-alert-banner" class="alert-banner hidden">
+              <div class="alert-icon">⚠️</div>
+              <div class="alert-content">
+                <strong id="alert-title">CẢNH BÁO: PHÁT HIỆN CAMERA BỊ CHE KHUẤT / MẤT TẦM NHÌN</strong>
+                <p id="alert-desc">--</p>
+              </div>
+              <span class="badge-critical" id="alert-severity">CRITICAL</span>
+            </div>
+
+            <div id="streams" class="streams-container"></div>
+
+            <!-- Approach Telemetry Bar (Quick Traffic Summary) -->
+            <div class="card telemetry-quickbar">
+              <div class="card-head">
+                <div class="card-title">
+                  <span class="dot-indicator"></span>
+                  <h3>Hàng đợi & Lưu lượng các hướng (Active Approaches)</h3>
+                </div>
+                <div class="phase-indicator">
+                  <span class="phase-label">Pha đèn:</span>
+                  <span id="active-phase-badge" class="badge-phase">--</span>
+                </div>
+              </div>
+              <div id="approach-cards-grid" class="approach-grid">
+                <div class="empty-state">Đang tải dữ liệu nhận diện...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: Hardware & Direct Controls -->
+          <div class="side-col">
+            <!-- Hardware & Performance Metrics -->
+            <div class="card">
+              <div class="card-head">
+                <h3>Hiệu năng phần cứng & Pipeline</h3>
+                <span id="hardware-device-badge" class="badge-subtle">RPI / Edge</span>
+              </div>
+              <div id="runtime-cards" class="stat-grid"></div>
+            </div>
+
+            <!-- On-Device Direct Controls -->
+            <div class="card">
+              <div class="card-head">
+                <h3>Điều khiển trực tiếp tại nút</h3>
+              </div>
+              <div class="controls-content">
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label for="conf-threshold">Ngưỡng tin cậy (Confidence)</label>
+                    <span id="conf-val-preview" class="val-pill">0.40</span>
+                  </div>
+                  <div class="field-input-row">
+                    <input id="conf-range" type="range" min="0.10" max="0.95" step="0.05" value="0.40" />
+                    <button id="btn-apply-conf" class="btn-secondary" title="Lưu ngưỡng nhận diện">Áp dụng</button>
+                  </div>
+                  <span class="field-hint">Điều chỉnh độ nhạy mô hình YOLOv8 trên camera thực tế</span>
+                </div>
+
+                <div class="field-group" style="margin-top:12px;">
+                  <div class="field-label-row">
+                    <label for="video-source-select">Nguồn Video (Input Source)</label>
+                    <span id="video-source-badge" class="val-pill mono" style="max-width:140px;overflow:hidden;text-overflow:ellipsis;" title="Nguồn hiện tại">--</span>
+                  </div>
+                  <div class="field-input-row">
+                    <select id="video-source-select" class="select-sm">
+                      <option value="1.mp4">1.mp4 (Video sa bàn 1)</option>
+                      <option value="2.mp4">2.mp4 (Video sa bàn 2)</option>
+                      <option value="3.mp4">3.mp4 (Video sa bàn 3)</option>
+                      <option value="4.mp4">4.mp4 (Video sa bàn 4)</option>
+                      <option value="5.mp4">5.mp4 (Video sa bàn 5)</option>
+                      <option value="synthetic">Synthetic (Mô phỏng)</option>
+                      <option value="0">Camera USB / Webcam (0)</option>
+                      <option value="picamera">Raspberry Pi CSI (Picamera2)</option>
+                    </select>
+                    <button id="btn-apply-video-source" class="btn-secondary" title="Chuyển nguồn video đầu vào">Đổi nguồn</button>
+                  </div>
+                  <span class="field-hint">Chọn video từ thư mục input_videos hoặc nguồn camera</span>
+                </div>
+
+                <!-- Camera Tamper & Occlusion Simulation Control -->
+                <div class="field-group" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
+                  <div class="field-label-row">
+                    <label for="occlusion-sim-select">🧪 Giả Lập Camera Bị Che Khuất</label>
+                    <span id="occlusion-status-badge" class="val-pill" style="color:var(--accent-green);border-color:var(--accent-green);">Bình thường</span>
+                  </div>
+                  <div class="field-input-row">
+                    <select id="occlusion-sim-select" class="select-sm">
+                      <option value="none">-- Tầm nhìn bình thường (Normal) --</option>
+                      <option value="full_occlusion">Che kín ống kính (Full Lens Covered)</option>
+                      <option value="blackout">Mất sáng toàn phần (Total Blackout)</option>
+                      <option value="glare">Lóa sáng cực độ (Blinding Glare)</option>
+                      <option value="blur">Mờ đục / Mất nét (Severe Blur / Defocus)</option>
+                      <option value="roi_occlusion">Che khuất nhánh đường (ROI Blind)</option>
+                    </select>
+                    <button id="btn-apply-occlusion" class="btn-secondary" title="Kích hoạt chế độ giả lập che khuất">Kích hoạt</button>
+                  </div>
+                  <div id="occlusion-roi-picker-row" class="field-input-row" style="margin-top:6px; display:none;">
+                    <select id="occlusion-roi-select" class="select-sm">
+                      <option value="">-- Mặc định (Tất cả ROIs) --</option>
+                    </select>
+                  </div>
+                  <span class="field-hint">Thử nghiệm thuật toán phát hiện che khuất tự động (Canny, Laplacian, Độ sáng)</span>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="action-buttons-group">
+                  <button id="btn-open-restart-modal" class="btn-danger">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                    <span>Khởi động lại Pipeline</span>
+                  </button>
+                  <button id="btn-take-snapshot" class="btn-secondary">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    <span>Tải ảnh Snapshot hiện tại</span>
+                  </button>
+                </div>
+
+                <p id="control-feedback" class="feedback-msg"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: HISTORY (ON-DEVICE SQLITE DB) -->
+      <section id="tab-history" class="tab-panel" role="tabpanel">
+        <!-- Database Storage & Health Overview -->
+        <div class="card db-panel">
+          <div class="card-head">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <h3>Cơ sở dữ liệu nội bộ (Local SQLite WAL)</h3>
+            </div>
+            <div class="db-actions">
+              <button id="btn-db-prune" class="btn-secondary btn-sm" title="Dọn dẹp bản ghi cũ hơn số ngày lưu trữ">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                <span>Dọn dẹp (Prune)</span>
+              </button>
+              <button id="btn-db-vacuum" class="btn-secondary btn-sm" title="Thu hồi dung lượng trống và chống phân mảnh">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span>Tối ưu (VACUUM)</span>
+              </button>
+              <button id="btn-db-download" class="btn-primary btn-sm" title="Tải xuống tệp database SQLite">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Tải file DB (.sqlite)</span>
+              </button>
+            </div>
+          </div>
+          <div class="db-metrics-grid">
+            <div class="db-metric-tile">
+              <span class="tile-label">Dung lượng Database</span>
+              <span id="db-stat-size" class="tile-val mono">-- KB</span>
+              <span id="db-stat-wal" class="tile-sub">WAL: --</span>
+            </div>
+            <div class="db-metric-tile">
+              <span class="tile-label">Tổng số bản ghi</span>
+              <span id="db-stat-records" class="tile-val mono">--</span>
+              <span id="db-stat-counts" class="tile-sub">Telem: -- | Health: --</span>
+            </div>
+            <div class="db-metric-tile">
+              <span class="tile-label">Thời hạn lưu trữ</span>
+              <span id="db-stat-retention" class="tile-val">14 ngày</span>
+              <span class="tile-sub">Tự động dọn dẹp hàng giờ</span>
+            </div>
+            <div class="db-metric-tile">
+              <span class="tile-label">Đường dẫn tệp</span>
+              <span id="db-stat-path" class="tile-val-sm mono text-truncate" title="Đường dẫn DB">--</span>
+              <span class="tile-sub text-success">SQLite 3 (WAL mode)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="history-tabs-nav">
+          <div class="history-subnav">
+            <button class="sub-tab active" data-subtab="telemetry">Telemetry Queue</button>
+            <button class="sub-tab" data-subtab="health">Sức khỏe (Health)</button>
+            <button class="sub-tab" data-subtab="events">Nhật ký sự kiện (Events)</button>
+            <button class="sub-tab" data-subtab="alerts">Cảnh báo sự cố camera</button>
+          </div>
+          <div class="history-actions">
+            <select id="history-limit-select" class="select-sm">
+              <option value="25">25 bản ghi gần nhất</option>
+              <option value="50" selected>50 bản ghi gần nhất</option>
+              <option value="100">100 bản ghi gần nhất</option>
+            </select>
+            <button id="btn-export-csv" class="btn-secondary btn-sm" title="Tải xuống CSV">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Xuất CSV</span>
+            </button>
+            <button id="btn-refresh-history" class="btn-secondary btn-sm">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              <span>Làm mới</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card history-card">
+          <!-- Subtab 1: Telemetry -->
+          <div id="subpanel-telemetry" class="subpanel active">
+            <div class="table-wrapper">
+              <table id="telemetry-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th>Thời điểm</th>
+                    <th>Nút giao</th>
+                    <th>Pha tín hiệu</th>
+                    <th>Chi tiết hàng đợi & Lưu lượng (Approaches)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Subtab 2: Health -->
+          <div id="subpanel-health" class="subpanel">
+            <div class="table-wrapper">
+              <table id="health-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th>Thời điểm</th>
+                    <th>Trạng thái</th>
+                    <th>Tốc độ xử lý (FPS)</th>
+                    <th>Nhiệt độ CPU (°C)</th>
+                    <th>Độ trễ Pipeline (p50/p95)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Subtab 3: Events -->
+          <div id="subpanel-events" class="subpanel">
+            <div class="table-wrapper">
+              <table id="events-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th>Thời điểm</th>
+                    <th>Loại sự kiện</th>
+                    <th>Chi tiết thao tác / Tham số</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Subtab 4: Alerts -->
+          <div id="subpanel-alerts" class="subpanel">
+            <div class="table-wrapper">
+              <table id="alerts-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th>Thời điểm</th>
+                    <th>Nút giao</th>
+                    <th>Loại cảnh báo</th>
+                    <th>Mức độ</th>
+                    <th>Trạng thái</th>
+                    <th>Nguyên nhân / Chi tiết</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ROI CALIBRATION -->
+      <section id="tab-roi" class="tab-panel" role="tabpanel">
+        <div class="roi-intro-bar">
+          <div class="intro-text">
+            <h2>Hiệu chuẩn tọa độ đa giác (ROI Calibration)</h2>
+            <p>Nhấp chuột trực tiếp lên ảnh camera để tạo các điểm đỉnh đa giác cho từng làn tiếp cận. Sau khi khép góc đủ các hướng của nút giao, bấm <strong>Lưu cấu hình ROI</strong> để nạp vào Engine.</p>
+          </div>
+          <div class="roi-tool-actions">
+            <button id="btn-roi-refresh-snapshot" class="btn-secondary btn-sm" title="Chụp ảnh mới nhất từ camera">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              <span>Chụp lại Snapshot</span>
+            </button>
+            <button id="btn-roi-save" class="btn-primary btn-sm">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span>Lưu cấu hình ROI</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="roi-layout">
+          <!-- Left: Canvas Area -->
+          <div class="roi-viewport-col">
+            <div class="roi-toolbar">
+              <div class="tool-group">
+                <label for="roi-node">Nút giao:</label>
+                <select id="roi-node" class="select-sm"></select>
+              </div>
+              <div class="tool-group">
+                <label for="roi-approach">Hướng tiếp cận:</label>
+                <select id="roi-approach" class="select-sm"></select>
+              </div>
+              <div class="tool-group mode-toggle-group">
+                <label>Cách vẽ:</label>
+                <button id="btn-tool-poly" class="btn-toggle active" title="Bấm từng điểm đa giác, có đường ngắm preview">Đa giác</button>
+                <button id="btn-tool-rect" class="btn-toggle" title="Nhấp giữ và kéo thả tạo hình hộp 1 chạm">Kéo hình hộp</button>
+              </div>
+              <div class="tool-group">
+                <label class="checkbox-inline" title="Sử dụng ảnh sạch nguyên bản không chứa khung HUD cũ">
+                  <input type="checkbox" id="roi-raw-frame-toggle" checked />
+                  <span>Ảnh sạch (không HUD)</span>
+                </label>
+              </div>
+              <div class="tool-btn-group">
+                <button id="btn-roi-preset-default" class="btn-secondary btn-sm" title="Tạo tự động 4 vùng làn đường mẫu">Mẫu mặc định</button>
+                <button id="btn-roi-close-polygon" class="btn-secondary btn-sm" title="Đóng vòng đa giác hiện tại">Khép góc (&ge;3 điểm)</button>
+                <button id="btn-roi-undo" class="btn-secondary btn-sm" title="Xóa điểm vừa vẽ">Hoàn tác</button>
+                <button id="btn-roi-cancel-draw" class="btn-secondary btn-sm" title="Hủy bỏ các điểm đang vẽ dở (hoặc nhấn phím Esc / Chuột phải)">Hủy vẽ (Esc)</button>
+                <button id="btn-roi-clear-approach" class="btn-secondary btn-sm" title="Xóa đa giác của hướng này">Xóa hướng này</button>
+                <button id="btn-roi-clear-all" class="btn-danger btn-sm" title="Xóa toàn bộ các vùng của nút này">Xóa tất cả</button>
+              </div>
+            </div>
+
+            <div class="roi-tip-bar">
+              <span class="tip-icon">💡</span>
+              <span><strong>Mẹo:</strong> Rê chuột và <strong>kéo các điểm đỉnh</strong> để nắn chỉnh tọa độ bất kỳ lúc nào. Hoặc chọn <strong>"Kéo hình hộp"</strong> để kéo thả 1 làn đường cực nhanh!</span>
+            </div>
+
+            <div id="roi-canvas-wrap" class="roi-canvas-container">
+              <img id="roi-snapshot" alt="Khung hình camera mới nhất" />
+              <canvas id="roi-canvas"></canvas>
+              <div id="roi-coords" class="roi-hud-coords">Tọa độ: X: -- | Y: --</div>
+              <div id="roi-canvas-loading" class="canvas-loading">Đang nạp ảnh snapshot từ camera...</div>
+            </div>
+          </div>
+
+          <!-- Right: Approaches Legend & Summary -->
+          <div class="roi-meta-col">
+            <div class="card">
+              <div class="card-head">
+                <h3>Danh sách hướng tiếp cận</h3>
+                <span id="roi-completion-badge" class="badge-subtle">0/4 Đã vẽ</span>
+              </div>
+              <ul id="roi-legend" class="roi-legend-list"></ul>
+              <div class="divider"></div>
+              <div class="roi-info-meta">
+                <div class="meta-row">
+                  <span class="meta-key">Kích thước khung:</span>
+                  <span id="roi-framesize-label" class="meta-val mono">-- x --</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-key">Điểm đang chọn:</span>
+                  <span id="roi-current-pts-count" class="meta-val mono">0 điểm</span>
+                </div>
+              </div>
+              <p id="roi-feedback" class="feedback-msg"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Confirmation Modal for Restart -->
+    <div id="restart-modal" class="modal-backdrop">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div class="modal-icon danger">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h3>Xác nhận khởi động lại Pipeline</h3>
+        </div>
+        <div class="modal-body">
+          <p>Hành động này sẽ khởi động lại tiến trình thị giác và giải phóng camera/model. Luồng video có thể gián đoạn trong 1-2 giây.</p>
+          <p class="text-muted">Bạn có chắc chắn muốn tiếp tục không?</p>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-modal-cancel" class="btn-secondary">Hủy bỏ</button>
+          <button id="btn-modal-confirm-restart" class="btn-danger">Xác nhận Khởi động lại</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-shelf"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

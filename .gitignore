@@ -124,13 +124,28 @@ data/raw/*.csv
 *.pt
 *.weights
 *.h5
+*.ckpt
+*.safetensors
+
+# ------------------------------------------
+# AI & Reinforcement Learning Models & Reports
+# ------------------------------------------
+models/*
+!models/.gitkeep
+reports/*
+!reports/.gitkeep
+checkpoints/
+runs/
+wandb/
 
 # ------------------------------------------
 # Testing & Code Quality
 # ------------------------------------------
 .pytest_cache/
 tmp_pytest/
+.pytest_temp/
 .coverage
+
 .coverage.*
 htmlcov/
 .nox/
@@ -163,5 +178,21 @@ tmp/
 src/hardware/secrets.ini
 .codegraph/
 
-# Test scenario temporary outputs (un-ignored for traffic scenarios)
-# services/simulator/sumo_configs/test_*
+# Test scenario temporary outputs
+services/simulator/sumo_configs/test_*
+
+# Synthetic dashboard load-test topologies (src/tools/generate_load_test_topology.py) --
+# regenerate on demand, never meant to be a committed scenario
+contracts/topology/load_test_*.json
+
+
+# External GUI labeling tool cloned separately per experiments/auto-label-yolo/README.md --
+# has its own nested .git / remote (T-SW/AutoLabelImg), never meant to be tracked here
+AutoLabelImg/
+
+# Presentations & Large Media
+presentation/
+services/vision/input_videos/
+
+*.db-shm
+*.db-wal

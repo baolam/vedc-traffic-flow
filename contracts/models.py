@@ -87,6 +87,9 @@ class NodeSpec:
     approaches: List[str] = field(default_factory=list)
     phases: List[PhaseSpec] = field(default_factory=list)
     sumo_links: Optional[List[Dict[str, Any]]] = None
+    # Optional {approach_id: display_name} overrides -- see contracts/naming.py for the
+    # default-name fallback used by every approach not listed here.
+    approach_display_names: Dict[str, str] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "NodeSpec":
@@ -97,6 +100,7 @@ class NodeSpec:
             approaches=list(data.get("approaches", []) or []),
             phases=phases,
             sumo_links=data.get("sumo_links"),
+            approach_display_names=dict(data.get("approach_display_names", {}) or {}),
         )
 
     def to_dict(self) -> Dict[str, Any]:
@@ -108,6 +112,8 @@ class NodeSpec:
         }
         if self.sumo_links is not None:
             result["sumo_links"] = self.sumo_links
+        if self.approach_display_names:
+            result["approach_display_names"] = dict(self.approach_display_names)
         return result
 
     def get_phase(self, phase_id: str) -> Optional[PhaseSpec]:
@@ -129,10 +135,12 @@ class EdgeSpec:
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "EdgeSpec":
+        from_n = data.get("from_node") or data.get("source")
+        to_n = data.get("to_node") or data.get("target")
         return cls(
             edge_id=data.get("edge_id", ""),
-            from_node=data.get("from_node"),
-            to_node=data.get("to_node"),
+            from_node=from_n,
+            to_node=to_n,
             length_m=float(data.get("length_m", 100.0)),
             lanes_count=int(data.get("lanes_count", 1)),
             speed_limit_mps=float(data.get("speed_limit_mps", 13.89)),
@@ -198,3 +206,55 @@ class TopologyContract:
             "total_edges": len(self.edges),
             "total_phases": total_phases,
         }
+
+@dataclass
+class SignalFaultEvent:
+    """Canonical Signal Fault & Disconnection Event Model."""
+    event_id: str
+    node_id: str
+    category: str
+    fault_code: str
+    severity: str
+    timestamp_ms: int
+    current_phase: Optional[str] = None
+    target_phase: Optional[str] = None
+    clearance_state: Optional[str] = None
+    reason: Optional[str] = None
+    details: Dict[str, Any] = field(default_factory=dict)
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> "SignalFaultEvent":
+        return cls(
+            event_id=data.get("event_id", ""),
+            node_id=data.get("node_id", ""),
+            category=data.get("category", "disconnect"),
+            fault_code=data.get("fault_code", "ERR_COORDINATOR_TIMEOUT"),
+            severity=data.get("severity", "WARNING"),
+            timestamp_ms=int(data.get("timestamp_ms", 0)),
+            current_phase=data.get("current_phase"),
+            target_phase=data.get("target_phase"),
+            clearance_state=data.get("clearance_state"),
+            reason=data.get("reason"),
+            details=dict(data.get("details", {}) or {}),
+        )
+
+    def to_dict(self) -> Dict[str, Any]:
+        res: Dict[str, Any] = {
+            "event_id": self.event_id,
+            "node_id": self.node_id,
+            "category": self.category,
+            "fault_code": self.fault_code,
+            "severity": self.severity,
+            "timestamp_ms": self.timestamp_ms,
+        }
+        if self.current_phase is not None:
+            res["current_phase"] = self.current_phase
+        if self.target_phase is not None:
+            res["target_phase"] = self.target_phase
+        if self.clearance_state is not None:
+            res["clearance_state"] = self.clearance_state
+        if self.reason is not None:
+            res["reason"] = self.reason
+        if self.details:
+            res["details"] = self.details
+        return res

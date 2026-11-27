@@ -14,11 +14,13 @@ from typing import Dict, Any, List, Optional, Union
 import jsonschema
 
 try:
-    from .models import TopologyContract, NodeSpec, PhaseSpec, MovementSpec, EdgeSpec
+    from .models import TopologyContract, NodeSpec, PhaseSpec, MovementSpec, EdgeSpec, SignalFaultEvent
     from .scenarios import ScenarioProfile, ScenarioRegistry, CANONICAL_SCENARIOS
+    from .naming import default_display_name
 except ImportError:  # legacy top-level imports
-    from models import TopologyContract, NodeSpec, PhaseSpec, MovementSpec, EdgeSpec
+    from models import TopologyContract, NodeSpec, PhaseSpec, MovementSpec, EdgeSpec, SignalFaultEvent
     from scenarios import ScenarioProfile, ScenarioRegistry, CANONICAL_SCENARIOS
+    from naming import default_display_name
 
 
 def get_contracts_dir() -> Path:
@@ -103,7 +105,11 @@ TOPOLOGY_ALIASES = {
     "hcm": "hcm_corridor",
     "hcm_demo": "hcm_corridor",
     "hcm-corridor": "hcm_corridor",
+    "tabletop": "tabletop_j1_j2_v1",
+    "tabletop_v1": "tabletop_j1_j2_v1",
+    "tabletop5": "tabletop_5nut_v1",
 }
+
 
 
 def resolve_topology_id(topology_id: str) -> str:
@@ -135,6 +141,70 @@ def get_topology_summary(topology_id: str) -> Dict[str, Any]:
     """Get metadata summary for a given topology."""
     contract = load_topology_contract(topology_id)
     return contract.summary()
+
+
+def list_station_records(topology_id: Optional[str] = None) -> List[Dict[str, Any]]:
+    """
+    Flatten topology node entries into canonical flat station records: topology_id, node_id,
+    name, street_name, lat, lng, x, y, type, approach_count, phase_count. Fields absent on a
+    given node (e.g. lat/lng on purely simulated scenarios) resolve to None rather than being
+    omitted, so every record has the same shape regardless of which topology it came from.
+    Pass a specific topology_id to scope to one scenario, or omit to flatten every registered
+    topology -- this is the single canonical source for any station/device registry built on
+    top of contracts/, per AGENTS.md's Schema Authority rule.
+    """
+    topology_ids = [topology_id] if topology_id else list_topologies()
+    records = []
+    for tid in topology_ids:
+        topo = load_topology(tid)
+        canonical_tid = topo.get("topology_id", tid)
+        for node in topo.get("nodes", []):
+            records.append({
+                "topology_id": canonical_tid,
+                "node_id": node["node_id"],
+                "name": node.get("name"),
+                "street_name": node.get("street_name"),
+                "lat": node.get("lat"),
+                "lng": node.get("lng"),
+                "x": node.get("x"),
+                "y": node.get("y"),
+                "type": node.get("type"),
+                "approach_count": len(node.get("approaches") or []),
+                "phase_count": len(node.get("phases") or []),
+            })
+    return records
+
+
+def list_approach_records(topology_id: Optional[str] = None) -> List[Dict[str, Any]]:
+    """
+    Flatten every node's approaches into canonical flat records: topology_id, node_id,
+    approach_id, display_name, is_default_name. display_name is the explicit entry from the
+    node's "approach_display_names" map when the topology author set one, otherwise a name
+    derived from the `<node>_<DIR>_IN` convention (see contracts/naming.py), or the raw
+    approach_id unchanged when it matches neither -- so this never raises and always returns a
+    non-empty display_name. is_default_name is False only when an explicit override was used,
+    letting a future admin view filter for "approaches still using a generated name."
+    Pass a specific topology_id to scope to one scenario, or omit to flatten every registered
+    topology -- mirrors list_station_records() one level down, per AGENTS.md's Schema
+    Authority rule.
+    """
+    topology_ids = [topology_id] if topology_id else list_topologies()
+    records = []
+    for tid in topology_ids:
+        topo = load_topology(tid)
+        canonical_tid = topo.get("topology_id", tid)
+        for node in topo.get("nodes", []):
+            node_id = node["node_id"]
+            overrides = node.get("approach_display_names") or {}
+            for approach_id in node.get("approaches") or []:
+                records.append({
+                    "topology_id": canonical_tid,
+                    "node_id": node_id,
+                    "approach_id": approach_id,
+                    "display_name": default_display_name(approach_id, overrides),
+                    "is_default_name": approach_id not in overrides,
+                })
+    return records
 
 
 def list_scenarios() -> List[str]:
