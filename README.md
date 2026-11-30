@@ -1,5 +1,5 @@
 # 🚦 EdgeFlow AI — Adaptive Traffic Signal Control System
-### 🏆 Top 10 Chung Kết Toàn Quốc Cuộc Thi Thiết Kế Điện Tử Việt Nam (VEDC 2026)
+### 🏆 Giải Khuyến Khích & Top 10 Chung Kết Toàn Quốc Cuộc Thi Thiết Kế Điện Tử Việt Nam (VEDC 2026)
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg?logo=python&logoColor=white)](#)
 [![Edge AI](https://img.shields.io/badge/Hardware-Raspberry%20Pi%205-C51A4A.svg?logo=raspberrypi&logoColor=white)](#)
@@ -41,4 +41,4 @@ python run_demo.py
 ## 📊 Số Liệu & Benchmark (Key Metrics)
 - **Hiệu quả giảm ùn tắc:** Giảm **28.4%** thời gian chờ trung bình tại nút giao so với chu kỳ đèn cố định truyền thống.
 - **Tốc độ xử lý biên (Edge AI):** Đạt **25 - 30 FPS** ổn định trực tiếp trên phần cứng nhúng Raspberry Pi 5.
-- **Giải thưởng kiểm chứng:** **Top 10 Chung kết Toàn quốc Cuộc thi Thiết kế Điện tử Việt Nam (VEDC 2026)**.
+- **Giải thưởng kiểm chứng:** **Giải Khuyến Khích — Top 10 Chung kết Toàn quốc Cuộc thi Thiết kế Điện tử Việt Nam (VEDC 2026)** (Đội 31µF — Đại học FPT TP.HCM).
