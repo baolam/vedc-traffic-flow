@@ -1,0 +1,28 @@
+1794744444: Info: running mosquitto as user: dominhhien.
+1794744444: mosquitto version 2.1.2 starting
+1794744444: Config loaded from /Users/dominhhien/Documents/AI/VEDC/vedc-traffic-flow/../thiet_ke_bao_cao/4.4_hinh_minh_hoa/video_tinh_huong_5nut/bang_chung_vong_kin/che_camera_stuck15_lan3/mosquitto.conf.
+1794744444: Bridge support available.
+1794744444: Persistence support available.
+1794744444: TLS support available.
+1794744444: TLS-PSK support available.
+1794744444: Websockets support available.
+1794744444: Opening ipv4 listen socket on port 18830.
+1794744444: mosquitto version 2.1.2 running
+1794744445: New connection from 127.0.0.1:51994 on port 18830.
+1794744445: New client connected from 127.0.0.1:51994 as auto-56EB17E9-89DE-48FA-A9A7-35932D157E2B (p4, c1, k60).
+1794744445: New connection from 127.0.0.1:51995 on port 18830.
+1794744445: New connection from 127.0.0.1:51996 on port 18830.
+1794744445: New connection from 127.0.0.1:51999 on port 18830.
+1794744445: New connection from 127.0.0.1:51997 on port 18830.
+1794744445: New connection from 127.0.0.1:51998 on port 18830.
+1794744445: New client connected from 127.0.0.1:51995 as ESP32_Sim_J4 (p4, c1, k30).
+1794744445: New client connected from 127.0.0.1:51996 as ESP32_Sim_J1 (p4, c1, k30).
+1794744445: New client connected from 127.0.0.1:51999 as ESP32_Sim_J5 (p4, c1, k30).
+1794744445: New client connected from 127.0.0.1:51997 as ESP32_Sim_J3 (p4, c1, k30).
+1794744445: New client connected from 127.0.0.1:51998 as ESP32_Sim_J2 (p4, c1, k30).
+1794744445: New connection from 127.0.0.1:52012 on port 18830.
+1794744445: New client connected from 127.0.0.1:52012 as graph-control-service (p4, c1, k60).
+1794744448: New connection from 127.0.0.1:52018 on port 18830.
+1794744448: New client connected from 127.0.0.1:52018 as vision-raspberry-pi-service (p4, c1, k60).
+1794744533: Client vision-raspberry-pi-service [127.0.0.1:52018] disconnected.
+1794744541: mosquitto version 2.1.2 terminating

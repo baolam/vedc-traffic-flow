@@ -1,0 +1,129 @@
+=== train  20:03:06  đĩa trống 9 GB
+[video] khung 0/1499  3s
+[video] khung 50/1499  89s
+[video] khung 100/1499  188s
+[video] khung 150/1499  299s
+[video] khung 200/1499  401s
+[video] khung 250/1499  486s
+[video] khung 300/1499  562s
+[video] khung 350/1499  640s
+[video] khung 400/1499  716s
+[video] khung 450/1499  785s
+[video] khung 500/1499  852s
+[video] khung 550/1499  920s
+[video] khung 600/1499  991s
+[video] khung 650/1499  1059s
+[video] khung 700/1499  1127s
+[video] khung 750/1499  1196s
+[video] khung 800/1499  1263s
+[video] khung 850/1499  1334s
+[video] khung 900/1499  1403s
+[video] khung 950/1499  1471s
+[video] khung 1000/1499  1539s
+[video] khung 1050/1499  1606s
+[video] khung 1100/1499  1673s
+[video] khung 1150/1499  1741s
+[video] khung 1200/1499  1819s
+[video] khung 1250/1499  1902s
+[video] khung 1300/1499  1979s
+[video] khung 1350/1499  2056s
+[video] khung 1400/1499  2133s
+[video] khung 1450/1499  2224s
+[video] xong 1500 khung trong 2309s
+1500 khung -> /Users/dominhhien/Documents/AI/VEDC/thiet_ke_bao_cao/4.4_hinh_minh_hoa/video_xe_may_5nut/_dau_vao_vision/video_train.mp4 (1280x720 @ 10.0 fps)
+=== val  20:42:15  đĩa trống 10 GB
+render_tat_ca.sh: line 17: extra[@]: unbound variable
+=== val  20:42:30  đĩa trống 10 GB
+[video] khung 0/599  2s
+[video] khung 50/599  51s
+[video] khung 100/599  101s
+[video] khung 150/599  153s
+[video] khung 200/599  200s
+[video] khung 250/599  243s
+[video] khung 300/599  288s
+[video] khung 350/599  330s
+[video] khung 400/599  372s
+[video] khung 450/599  414s
+[video] khung 500/599  458s
+[video] khung 550/599  500s
+[video] xong 600 khung trong 541s
+600 khung -> /Users/dominhhien/Documents/AI/VEDC/thiet_ke_bao_cao/4.4_hinh_minh_hoa/video_xe_may_5nut/_dau_vao_vision/video_val.mp4 (1280x720 @ 10.0 fps)
+=== xe_hong  20:51:40  đĩa trống 10 GB
+[video] khung 0/899  2s
+[video] khung 50/899  48s
+[video] khung 100/899  95s
+[video] khung 150/899  143s
+[video] khung 200/899  193s
+[video] khung 250/899  241s
+[video] khung 300/899  288s
+[video] khung 350/899  341s
+[video] khung 400/899  391s
+[video] khung 450/899  452s
+[video] khung 500/899  538s
+[video] khung 550/899  606s
+[video] khung 600/899  688s
+[video] khung 650/899  772s
+[video] khung 700/899  862s
+[video] khung 750/899  946s
+[video] khung 800/899  1019s
+[video] khung 850/899  1093s
+[video] xong 900 khung trong 1169s
+900 khung -> /Users/dominhhien/Documents/AI/VEDC/thiet_ke_bao_cao/4.4_hinh_minh_hoa/video_xe_may_5nut/_dau_vao_vision/video_xe_hong.mp4 (1280x720 @ 10.0 fps)
+DỪNG: đĩa còn 7 GB (< 8 GB)
+=== xe_hong_vuot  21:41:16  đĩa trống 8 GB
+[video] khung 0/449  2s
+[video] khung 50/449  41s
+[video] khung 100/449  81s
+[video] khung 150/449  123s
+[video] khung 200/449  165s
+[video] khung 250/449  206s
+[video] khung 300/449  248s
+[video] khung 350/449  288s
+[video] khung 400/449  328s
+[video] xong 450 khung trong 365s
+450 khung -> /Users/dominhhien/Documents/AI/VEDC/thiet_ke_bao_cao/4.4_hinh_minh_hoa/video_xe_may_5nut/_dau_vao_vision/video_xe_hong_vuot.mp4 (1280x720 @ 10.0 fps)
+=== che_camera  21:47:30  đĩa trống 8 GB
+[video] khung 0/899  2s
+[video] khung 50/899  54s
+[video] khung 100/899  106s
+[video] khung 150/899  157s
+[video] khung 200/899  210s
+[video] khung 250/899  262s
+[video] khung 300/899  314s
+[video] khung 350/899  366s
+[video] khung 400/899  420s
+[video] khung 450/899  476s
+[video] khung 500/899  535s
+[video] khung 550/899  590s
+[video] khung 600/899  643s
+[video] khung 650/899  704s
+[video] khung 700/899  768s
+[video] khung 750/899  834s
+[video] khung 800/899  895s
+[video] khung 850/899  953s
+[video] xong 900 khung trong 1010s
+900 khung -> /Users/dominhhien/Documents/AI/VEDC/thiet_ke_bao_cao/4.4_hinh_minh_hoa/video_xe_may_5nut/_dau_vao_vision/video_che_camera.mp4 (1280x720 @ 10.0 fps)
+=== nut_hong  22:04:31  đĩa trống 9 GB
+[video] khung 0/449  2s
+[video] khung 50/449  47s
+[video] khung 100/449  92s
+[video] khung 150/449  134s
+[video] khung 200/449  179s
+[video] khung 250/449  221s
+[video] khung 300/449  263s
+[video] khung 350/449  309s
+[video] khung 400/449  354s
+[video] xong 450 khung trong 396s
+450 khung -> /Users/dominhhien/Documents/AI/VEDC/thiet_ke_bao_cao/4.4_hinh_minh_hoa/video_xe_may_5nut/_dau_vao_vision/video_nut_hong.mp4 (1280x720 @ 10.0 fps)
+=== nut_khan  22:11:15  đĩa trống 9 GB
+[video] khung 0/399  2s
+[video] khung 50/399  43s
+[video] khung 100/399  88s
+[video] khung 150/399  131s
+[video] khung 200/399  170s
+[video] khung 250/399  211s
+[video] khung 300/399  253s
+[video] khung 350/399  295s
+[video] xong 400 khung trong 337s
+400 khung -> /Users/dominhhien/Documents/AI/VEDC/thiet_ke_bao_cao/4.4_hinh_minh_hoa/video_xe_may_5nut/_dau_vao_vision/video_nut_khan.mp4 (1280x720 @ 10.0 fps)
+XONG 22:16:58

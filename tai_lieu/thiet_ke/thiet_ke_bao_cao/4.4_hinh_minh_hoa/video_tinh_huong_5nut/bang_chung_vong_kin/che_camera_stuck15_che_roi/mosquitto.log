@@ -1,0 +1,29 @@
+1794745400: Info: running mosquitto as user: dominhhien.
+1794745400: mosquitto version 2.1.2 starting
+1794745400: Config loaded from /Users/dominhhien/Documents/AI/VEDC/vedc-traffic-flow/../thiet_ke_bao_cao/4.4_hinh_minh_hoa/video_tinh_huong_5nut/bang_chung_vong_kin/che_camera_stuck15_che_roi/mosquitto.conf.
+1794745400: Bridge support available.
+1794745400: Persistence support available.
+1794745400: TLS support available.
+1794745400: TLS-PSK support available.
+1794745400: Websockets support available.
+1794745400: Opening ipv4 listen socket on port 18830.
+1794745400: mosquitto version 2.1.2 running
+1794745401: New connection from 127.0.0.1:53272 on port 18830.
+1794745401: New client connected from 127.0.0.1:53272 as auto-AE8E9646-9E0D-BBD3-B71A-63632E513ACC (p4, c1, k60).
+1794745401: New connection from 127.0.0.1:53273 on port 18830.
+1794745401: New connection from 127.0.0.1:53274 on port 18830.
+1794745401: New connection from 127.0.0.1:53275 on port 18830.
+1794745401: New connection from 127.0.0.1:53276 on port 18830.
+1794745401: New connection from 127.0.0.1:53277 on port 18830.
+1794745401: New client connected from 127.0.0.1:53273 as ESP32_Sim_J4 (p4, c1, k30).
+1794745401: New client connected from 127.0.0.1:53274 as ESP32_Sim_J1 (p4, c1, k30).
+1794745401: New client connected from 127.0.0.1:53275 as ESP32_Sim_J5 (p4, c1, k30).
+1794745401: New client connected from 127.0.0.1:53276 as ESP32_Sim_J3 (p4, c1, k30).
+1794745401: New client connected from 127.0.0.1:53277 as ESP32_Sim_J2 (p4, c1, k30).
+1794745401: New connection from 127.0.0.1:53290 on port 18830.
+1794745401: New client connected from 127.0.0.1:53290 as graph-control-service (p4, c1, k60).
+1794745404: New connection from 127.0.0.1:53296 on port 18830.
+1794745404: New client connected from 127.0.0.1:53296 as vision-raspberry-pi-service (p4, c1, k60).
+1794745489: Client vision-raspberry-pi-service [127.0.0.1:53296] disconnected.
+1794745489: Client vision-raspberry-pi-service [127.0.0.1:53296] disconnected: connection closed by client.
+1794745497: mosquitto version 2.1.2 terminating

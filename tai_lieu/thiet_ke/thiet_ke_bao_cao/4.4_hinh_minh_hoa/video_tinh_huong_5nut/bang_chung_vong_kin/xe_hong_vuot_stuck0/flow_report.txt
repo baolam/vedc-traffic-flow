@@ -1,0 +1,58 @@
+EdgeFlow closed-loop report: /Users/dominhhien/Documents/AI/VEDC/vedc-traffic-flow/../thiet_ke_bao_cao/4.4_hinh_minh_hoa/video_tinh_huong_5nut/bang_chung_vong_kin/xe_hong_vuot_stuck0/mqtt.log (708 messages, 50.2 s)
+[PASS] J1  telemetry        41 msgs, 1.00 Hz, 0 gap(s) > 3 s
+[PASS] J1  commands         41 commands for 41 confident telemetry
+[PASS] J1  acks             {'ACCEPTED': 5, 'APPLIED': 36}; unanswered=0
+[WARN] J1  switch_timing    no commanded phase switch in the log: timing not checked
+[PASS] J1  fallback         1 fallback entr(y/ies)
+[PASS] J1  blind_commands   0 of 0 blind telemetry (camera lost) answered with a command
+[PASS] J1  phase_agreement  telemetry current_phase_id == ESP32 phase in 41/41
+[PASS] J1  outages          no outage
+[PASS] J1  faults           1 event(s) {'ERR_COORDINATOR_TIMEOUT': 1}
+[PASS] J1  device_status    no SAFE_STOP/OFFLINE
+[PASS] J2  telemetry        41 msgs, 1.00 Hz, 0 gap(s) > 3 s
+[PASS] J2  commands         41 commands for 41 confident telemetry
+[PASS] J2  acks             {'ACCEPTED': 5, 'APPLIED': 36}; unanswered=0
+[WARN] J2  switch_timing    no commanded phase switch in the log: timing not checked
+[PASS] J2  fallback         1 fallback entr(y/ies)
+[PASS] J2  blind_commands   0 of 0 blind telemetry (camera lost) answered with a command
+[PASS] J2  phase_agreement  telemetry current_phase_id == ESP32 phase in 41/41
+[PASS] J2  outages          no outage
+[PASS] J2  faults           1 event(s) {'ERR_COORDINATOR_TIMEOUT': 1}
+[PASS] J2  device_status    no SAFE_STOP/OFFLINE
+[PASS] J3  telemetry        41 msgs, 1.00 Hz, 0 gap(s) > 3 s
+[PASS] J3  commands         41 commands for 41 confident telemetry
+[PASS] J3  acks             {'ACCEPTED': 5, 'APPLIED': 36}; unanswered=0
+[WARN] J3  switch_timing    no commanded phase switch in the log: timing not checked
+[PASS] J3  fallback         1 fallback entr(y/ies)
+[PASS] J3  blind_commands   0 of 0 blind telemetry (camera lost) answered with a command
+[PASS] J3  phase_agreement  telemetry current_phase_id == ESP32 phase in 41/41
+[PASS] J3  outages          no outage
+[PASS] J3  faults           1 event(s) {'ERR_COORDINATOR_TIMEOUT': 1}
+[PASS] J3  device_status    no SAFE_STOP/OFFLINE
+[PASS] J4  telemetry        41 msgs, 1.00 Hz, 0 gap(s) > 3 s
+[PASS] J4  commands         41 commands for 41 confident telemetry
+[PASS] J4  acks             {'ACCEPTED': 23, 'APPLIED': 19, 'REJECTED': 2}; unanswered=0
+[PASS] J4  switch_timing    3 switch(es), ACCEPTED->APPLIED 5.03-5.04 s (expect 3.5-6.5)
+[PASS] J4  fallback         1 fallback entr(y/ies)
+[PASS] J4  blind_commands   0 of 0 blind telemetry (camera lost) answered with a command
+[PASS] J4  phase_agreement  telemetry current_phase_id == ESP32 phase in 38/38
+[PASS] J4  outages          no outage
+[PASS] J4  faults           2 event(s) {'ERR_MIN_GREEN_VIOLATION': 1, 'ERR_COORDINATOR_TIMEOUT': 1}
+[PASS] J4  device_status    no SAFE_STOP/OFFLINE
+[PASS] J5  telemetry        41 msgs, 1.00 Hz, 0 gap(s) > 3 s
+[PASS] J5  commands         41 commands for 41 confident telemetry
+[PASS] J5  acks             {'ACCEPTED': 17, 'REJECTED': 4, 'APPLIED': 22}; unanswered=0
+[PASS] J5  switch_timing    2 switch(es), ACCEPTED->APPLIED 5.01-5.03 s (expect 3.5-6.5)
+[PASS] J5  fallback         1 fallback entr(y/ies)
+[PASS] J5  blind_commands   0 of 0 blind telemetry (camera lost) answered with a command
+[PASS] J5  phase_agreement  telemetry current_phase_id == ESP32 phase in 39/39
+[PASS] J5  outages          no outage
+[PASS] J5  faults           2 event(s) {'ERR_MIN_GREEN_VIOLATION': 1, 'ERR_COORDINATOR_TIMEOUT': 1}
+[PASS] J5  device_status    no SAFE_STOP/OFFLINE
+J1: green s per phase {'J1_PHASE_NS': 41.1} (1 green starts), fallback entries at [49.25] s, outages [], faults {'ERR_COORDINATOR_TIMEOUT': 1}
+J2: green s per phase {'J2_PHASE_NS': 41.1} (1 green starts), fallback entries at [49.25] s, outages [], faults {'ERR_COORDINATOR_TIMEOUT': 1}
+J3: green s per phase {'J3_PHASE_NS': 41.1} (1 green starts), fallback entries at [49.27] s, outages [], faults {'ERR_COORDINATOR_TIMEOUT': 1}
+J4: green s per phase {'J4_PHASE_NS': 11.2, 'J4_PHASE_EW': 14.9} (4 green starts), fallback entries at [49.25] s, outages [], faults {'ERR_MIN_GREEN_VIOLATION': 1, 'ERR_COORDINATOR_TIMEOUT': 1}
+J5: green s per phase {'J5_PHASE_NS': 25.2, 'J5_PHASE_EW': 6.0} (3 green starts), fallback entries at [49.25] s, outages [], faults {'ERR_MIN_GREEN_VIOLATION': 1, 'ERR_COORDINATOR_TIMEOUT': 1}
+vision health (last): {'status': 'HEALTHY', 'mode': None, 'phase_source': {'J1': 'esp32_health', 'J2': 'esp32_health', 'J3': 'esp32_health', 'J4': 'esp32_health', 'J5': 'esp32_health'}, 'active_nodes': ['J1', 'J2', 'J3', 'J4', 'J5'], 'final_status': 'OFFLINE'}
+RESULT: PASS

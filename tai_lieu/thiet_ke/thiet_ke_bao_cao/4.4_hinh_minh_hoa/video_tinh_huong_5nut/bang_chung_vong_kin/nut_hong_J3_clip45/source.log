@@ -1,0 +1,34 @@
+2026-11-15 22:38:10,641 [INFO] [Vision-Pi] =========================================================
+2026-11-15 22:38:10,641 [INFO] [Vision-Pi]   EdgeFlow AI - Raspberry Pi 5 Edge Perception Engine   
+2026-11-15 22:38:10,641 [INFO] [Vision-Pi] =========================================================
+2026-11-15 22:38:10,656 [INFO] [Vision-Pi] Target Node IDs    : J1, J2, J3, J4, J5
+2026-11-15 22:38:10,656 [INFO] [Vision-Pi] Host Platform      : macOS-26.6.2-arm64-arm-64bit (arm64)
+2026-11-15 22:38:10,656 [INFO] [Vision-Pi] Raspberry Pi Mode  : NO (Desktop / Virtual / CI)
+2026-11-15 22:38:10,656 [INFO] [Vision-Pi] CPU Temperature    : 45.0 °C
+2026-11-15 22:38:10,656 [INFO] [Vision-Pi] Video Source       : /Users/dominhhien/Documents/AI/VEDC/vedc-traffic-flow/../thiet_ke_bao_cao/4.4_hinh_minh_hoa/video_tinh_huong_5nut/_dau_vao_vision/video_nut_hong.mp4
+2026-11-15 22:38:10,656 [INFO] [Vision-Pi] Telemetry Period   : 1.0s (median over the frames of each period)
+2026-11-15 22:38:10,656 [INFO] [Vision-Pi] Processing cap     : 10.0 fps (VISION_FPS, 0 = as fast as possible)
+2026-11-15 22:38:10,656 [INFO] [Vision-Pi] Detection Model    : models/yolo11n_sa_ban.onnx
+2026-11-15 22:38:10,656 [INFO] [Vision-Pi] =========================================================
+2026-11-15 22:38:10,657 [INFO] [Vision-Pi] ROI calibration  : services/vision/rois/rois_video_5nut_1280x720.json (sha256 4b47b526d702, 1280x720)
+[ WARN:0@0.188] global net_impl_backend.cpp:345 setPreferableTarget Targets are not supported by the new graph engine for now
+2026-11-15 22:38:10,758 [INFO] [Vision-Pi] Perception Engine initialized using backend: [opencv_dnn]
+/Users/dominhhien/Documents/AI/VEDC/vedc-traffic-flow/services/vision/main.py:301: DeprecationWarning: Callback API version 1 is deprecated, update to latest version
+  mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1, client_id="vision-raspberry-pi-service")
+2026-11-15 22:38:10,766 [INFO] [Vision-Pi] Connecting to MQTT broker at 127.0.0.1:18830...
+2026-11-15 22:38:10,767 [INFO] [Vision-Pi] 🚀 Starting Continuous Edge Vision Ingestion Loop...
+2026-11-15 22:38:10,768 [INFO] [Vision-Pi] Connected to MQTT Broker successfully at 127.0.0.1:18830
+2026-11-15 22:38:10,834 [INFO] [Vision-Pi] Runtime: processed None fps (1 ok / 0 failed in 0.1s) | capture p50/p95 5.2/5.2 ms | inference p50/p95 30.3/30.3 ms | total p50/p95 55.5/55.5 ms | temp None C, throttled None, 5V None
+2026-11-15 22:38:11,805 [INFO] [Vision-Pi] [J1] current_phase_id now follows the ESP32 health topic
+2026-11-15 22:38:11,807 [INFO] [Vision-Pi] [J2] current_phase_id now follows the ESP32 health topic
+2026-11-15 22:38:11,808 [INFO] [Vision-Pi] [J3] current_phase_id now follows the ESP32 health topic
+2026-11-15 22:38:11,810 [INFO] [Vision-Pi] [J4] current_phase_id now follows the ESP32 health topic
+2026-11-15 22:38:11,811 [INFO] [Vision-Pi] [J5] current_phase_id now follows the ESP32 health topic
+2026-11-15 22:38:20,806 [WARNING] [Vision-Pi] [J3] no fresh ESP32 health: telemetry reports the default phase J3_PHASE_NS, so the EdgeFlow controller's green timing is a guess
+2026-11-15 22:38:20,905 [INFO] [Vision-Pi] Runtime: processed 10.03 fps (102 ok / 0 failed in 10.1s) | capture p50/p95 0.5/1.0 ms | inference p50/p95 30.8/40.8 ms | total p50/p95 31.9/43.2 ms | age_at_publish p50/p95 38.8/41.4 ms | temp None C, throttled None, 5V None
+2026-11-15 22:38:30,920 [INFO] [Vision-Pi] Runtime: processed 10.01 fps (202 ok / 0 failed in 20.2s) | capture p50/p95 0.5/0.9 ms | inference p50/p95 30.9/40.9 ms | total p50/p95 31.9/43.2 ms | age_at_publish p50/p95 39.0/44.6 ms | temp None C, throttled None, 5V None
+2026-11-15 22:38:41,010 [INFO] [Vision-Pi] Runtime: processed 10.01 fps (301 ok / 0 failed in 30.0s) | capture p50/p95 0.5/0.8 ms | inference p50/p95 30.8/40.9 ms | total p50/p95 31.8/42.1 ms | age_at_publish p50/p95 38.9/44.6 ms | temp None C, throttled None, 5V None
+2026-11-15 22:38:49,814 [INFO] [Vision-Pi] [J3] current_phase_id now follows the ESP32 health topic
+2026-11-15 22:38:51,013 [INFO] [Vision-Pi] Runtime: processed 10.0 fps (300 ok / 0 failed in 30.0s) | capture p50/p95 0.5/0.8 ms | inference p50/p95 31.5/39.6 ms | total p50/p95 32.5/40.8 ms | age_at_publish p50/p95 39.4/46.8 ms | temp None C, throttled None, 5V None
+2026-11-15 22:38:54,334 [INFO] [Vision-Pi] Stopping Raspberry Pi Vision Perception Service...
+2026-11-15 22:38:54,335 [INFO] [Vision-Pi] Perception Engine stopped safely.

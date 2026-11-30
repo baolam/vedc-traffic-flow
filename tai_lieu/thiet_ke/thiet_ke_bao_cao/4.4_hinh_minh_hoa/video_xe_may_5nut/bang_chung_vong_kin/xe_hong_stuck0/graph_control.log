@@ -1,0 +1,195 @@
+2026-11-16 21:44:21,209 [INFO] Starting EdgeFlow Graph-Control Service...
+2026-11-16 21:44:21,210 [INFO] Topology: tabletop_5nut_v1 | controller: edgeflow
+2026-11-16 21:44:21,210 [INFO] Fairness guard on: max red 60 s, owed service after 30 s, stuck lane after 0 s without discharge or motion (0 = off)
+/Users/dominhhien/Documents/AI/VEDC/vedc-traffic-flow/services/graph-control/main.py:129: DeprecationWarning: Callback API version 1 is deprecated, update to latest version
+  client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1, client_id="graph-control-service")
+2026-11-16 21:44:21,214 [INFO] Connecting to MQTT broker at 127.0.0.1:18830...
+2026-11-16 21:44:21,217 [INFO] Connected to MQTT Broker successfully.
+2026-11-16 21:44:25,531 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:44:25,533 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:44:25,534 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_NS
+2026-11-16 21:44:25,536 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:44:25,537 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:44:28,485 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:44:28,487 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:44:28,488 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_NS
+2026-11-16 21:44:28,489 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:44:28,490 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:44:30,515 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:44:30,520 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:44:30,521 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_NS
+2026-11-16 21:44:30,522 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:44:30,523 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:44:31,471 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_EW
+2026-11-16 21:44:31,475 [WARNING] [J1] Feedback fault (ERR_MIN_GREEN_VIOLATION): pausing commands for 2.0s cooldown
+2026-11-16 21:44:31,478 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:44:31,479 [WARNING] [J5] Feedback fault (ERR_MIN_GREEN_VIOLATION): pausing commands for 2.0s cooldown
+2026-11-16 21:44:33,458 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:44:33,459 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_NS
+2026-11-16 21:44:33,461 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:44:34,423 [INFO] [J1] Fault cooldown expired: adaptive commands re-enabled
+2026-11-16 21:44:34,424 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_EW
+2026-11-16 21:44:34,428 [INFO] [J5] Fault cooldown expired: adaptive commands re-enabled
+2026-11-16 21:44:34,429 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:44:35,516 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:44:35,517 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_NS
+2026-11-16 21:44:35,518 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:44:36,477 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:44:36,481 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:44:37,496 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_EW
+2026-11-16 21:44:37,498 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_EW
+2026-11-16 21:44:38,438 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_NS
+2026-11-16 21:44:39,507 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:44:39,509 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_EW
+2026-11-16 21:44:39,511 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_EW
+2026-11-16 21:44:39,513 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:44:40,472 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_NS
+2026-11-16 21:44:42,484 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:44:42,486 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_EW
+2026-11-16 21:44:42,488 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_NS
+2026-11-16 21:44:42,489 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_EW
+2026-11-16 21:44:42,491 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:44:45,505 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:44:45,507 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_EW
+2026-11-16 21:44:45,509 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_NS
+2026-11-16 21:44:45,510 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_EW
+2026-11-16 21:44:45,511 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:44:48,443 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:44:48,444 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_EW
+2026-11-16 21:44:48,445 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_NS
+2026-11-16 21:44:48,447 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_EW
+2026-11-16 21:44:48,448 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:44:49,499 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:44:50,491 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:44:50,492 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_EW
+2026-11-16 21:44:50,494 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_NS
+2026-11-16 21:44:50,496 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:44:51,483 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:44:52,475 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:44:53,508 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:44:53,510 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_EW
+2026-11-16 21:44:53,511 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:44:53,514 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:44:55,510 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:44:56,487 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:44:56,488 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_EW
+2026-11-16 21:44:56,490 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_NS
+2026-11-16 21:44:56,492 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:44:57,487 [INFO] [J3] J3_PHASE_EW waited 32 s with 0.2461 vehicles: green kept at least 15 s
+2026-11-16 21:44:57,488 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:44:57,490 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:44:58,495 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:44:58,497 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_EW
+2026-11-16 21:44:58,499 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:45:00,547 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:45:00,549 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_EW
+2026-11-16 21:45:00,552 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:00,554 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:45:00,555 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:45:03,431 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:45:03,432 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_EW
+2026-11-16 21:45:03,434 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:03,436 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:45:03,438 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:45:05,453 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:45:05,454 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_EW
+2026-11-16 21:45:05,455 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:05,456 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:45:05,458 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:45:06,514 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:07,505 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:45:07,507 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:07,508 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:45:07,509 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:45:09,463 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_EW
+2026-11-16 21:45:09,465 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:09,469 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:45:10,437 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:10,438 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:45:11,499 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_EW
+2026-11-16 21:45:11,501 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:11,504 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:45:12,457 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:12,459 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:45:14,475 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:45:14,477 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:14,478 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:14,480 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:45:14,481 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:45:15,507 [INFO] [J1] J1_PHASE_EW waited 50 s with 1.2938 vehicles: green kept at least 15 s
+2026-11-16 21:45:15,508 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_EW
+2026-11-16 21:45:15,513 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_EW
+2026-11-16 21:45:15,514 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:45:17,510 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_EW
+2026-11-16 21:45:17,511 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:17,513 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:17,515 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_EW
+2026-11-16 21:45:17,516 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:45:20,502 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_EW
+2026-11-16 21:45:20,504 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:20,506 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:20,507 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_EW
+2026-11-16 21:45:20,508 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:45:23,466 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_EW
+2026-11-16 21:45:23,467 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:23,468 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:23,470 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_EW
+2026-11-16 21:45:23,471 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:45:26,459 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_EW
+2026-11-16 21:45:26,461 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:26,462 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:26,464 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_EW
+2026-11-16 21:45:26,465 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:45:28,502 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_EW
+2026-11-16 21:45:28,503 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:28,505 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:28,507 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_EW
+2026-11-16 21:45:28,508 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:45:30,469 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:45:31,492 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_EW
+2026-11-16 21:45:31,493 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:31,494 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:31,496 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:45:32,436 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:45:33,497 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:33,499 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:33,500 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:45:33,502 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:45:34,460 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:45:35,452 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:45:36,481 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:45:36,483 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:36,484 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:36,485 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:45:37,457 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_EW
+2026-11-16 21:45:37,460 [WARNING] [J1] Feedback fault (ERR_MIN_GREEN_VIOLATION): pausing commands for 2.0s cooldown
+2026-11-16 21:45:37,463 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:45:38,502 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:38,503 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:38,505 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:45:39,476 [INFO] [J1] Fault cooldown expired: adaptive commands re-enabled
+2026-11-16 21:45:39,477 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:45:39,483 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:45:40,461 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:45:41,499 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:45:41,501 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:41,502 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_EW
+2026-11-16 21:45:41,503 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:45:41,504 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:45:43,505 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:45:43,507 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:43,509 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_NS
+2026-11-16 21:45:43,510 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:45:43,512 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:45:46,503 [INFO] Published ControlCommand to edgeflow/v1/control/J1/command: J1_PHASE_NS
+2026-11-16 21:45:46,505 [INFO] Published ControlCommand to edgeflow/v1/control/J2/command: J2_PHASE_NS
+2026-11-16 21:45:46,506 [INFO] Published ControlCommand to edgeflow/v1/control/J3/command: J3_PHASE_NS
+2026-11-16 21:45:46,508 [INFO] Published ControlCommand to edgeflow/v1/control/J4/command: J4_PHASE_NS
+2026-11-16 21:45:46,509 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_NS
+2026-11-16 21:45:47,479 [INFO] [J3] J3_PHASE_NS waited 50 s with 0.0925 vehicles: green kept at least 15 s
+2026-11-16 21:45:47,481 [INFO] Published ControlCommand to edgeflow/v1/control/J5/command: J5_PHASE_EW
+2026-11-16 21:45:51,521 [WARNING] [J3] Disconnect fault (ERR_COORDINATOR_TIMEOUT): evicted stale neighbor cache
+2026-11-16 21:45:51,527 [WARNING] [J1] Disconnect fault (ERR_COORDINATOR_TIMEOUT): evicted stale neighbor cache
+2026-11-16 21:45:51,530 [WARNING] [J2] Disconnect fault (ERR_COORDINATOR_TIMEOUT): evicted stale neighbor cache
+2026-11-16 21:45:51,531 [WARNING] [J4] Disconnect fault (ERR_COORDINATOR_TIMEOUT): evicted stale neighbor cache
+2026-11-16 21:45:52,488 [WARNING] [J5] Disconnect fault (ERR_COORDINATOR_TIMEOUT): evicted stale neighbor cache

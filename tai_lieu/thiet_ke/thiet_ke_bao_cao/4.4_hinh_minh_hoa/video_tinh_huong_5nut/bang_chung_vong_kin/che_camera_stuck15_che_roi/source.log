@@ -1,0 +1,38 @@
+2026-11-15 19:23:24,505 [INFO] [Vision-Pi] =========================================================
+2026-11-15 19:23:24,505 [INFO] [Vision-Pi]   EdgeFlow AI - Raspberry Pi 5 Edge Perception Engine   
+2026-11-15 19:23:24,505 [INFO] [Vision-Pi] =========================================================
+2026-11-15 19:23:24,521 [INFO] [Vision-Pi] Target Node IDs    : J1, J2, J3, J4, J5
+2026-11-15 19:23:24,521 [INFO] [Vision-Pi] Host Platform      : macOS-26.6.2-arm64-arm-64bit (arm64)
+2026-11-15 19:23:24,521 [INFO] [Vision-Pi] Raspberry Pi Mode  : NO (Desktop / Virtual / CI)
+2026-11-15 19:23:24,521 [INFO] [Vision-Pi] CPU Temperature    : 45.0 °C
+2026-11-15 19:23:24,521 [INFO] [Vision-Pi] Video Source       : /Users/dominhhien/Documents/AI/VEDC/vedc-traffic-flow/../thiet_ke_bao_cao/4.4_hinh_minh_hoa/video_tinh_huong_5nut/video_che_camera.mp4
+2026-11-15 19:23:24,521 [INFO] [Vision-Pi] Telemetry Period   : 1.0s (median over the frames of each period)
+2026-11-15 19:23:24,521 [INFO] [Vision-Pi] Processing cap     : 10.0 fps (VISION_FPS, 0 = as fast as possible)
+2026-11-15 19:23:24,521 [INFO] [Vision-Pi] Detection Model    : models/yolo11n_sa_ban.onnx
+2026-11-15 19:23:24,521 [INFO] [Vision-Pi] =========================================================
+2026-11-15 19:23:24,522 [INFO] [Vision-Pi] ROI calibration  : services/vision/rois/rois_video_5nut_1280x720.json (sha256 4b47b526d702, 1280x720)
+[ WARN:0@0.164] global net_impl_backend.cpp:345 setPreferableTarget Targets are not supported by the new graph engine for now
+2026-11-15 19:23:24,604 [INFO] [Vision-Pi] Perception Engine initialized using backend: [opencv_dnn]
+/Users/dominhhien/Documents/AI/VEDC/vedc-traffic-flow/services/vision/main.py:301: DeprecationWarning: Callback API version 1 is deprecated, update to latest version
+  mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1, client_id="vision-raspberry-pi-service")
+2026-11-15 19:23:24,612 [INFO] [Vision-Pi] Connecting to MQTT broker at 127.0.0.1:18830...
+2026-11-15 19:23:24,613 [INFO] [Vision-Pi] 🚀 Starting Continuous Edge Vision Ingestion Loop...
+2026-11-15 19:23:24,614 [INFO] [Vision-Pi] Connected to MQTT Broker successfully at 127.0.0.1:18830
+2026-11-15 19:23:24,669 [INFO] [Vision-Pi] Runtime: processed None fps (1 ok / 0 failed in 0.1s) | capture p50/p95 3.3/3.3 ms | inference p50/p95 34.3/34.3 ms | total p50/p95 50.1/50.1 ms | temp None C, throttled None, 5V None
+2026-11-15 19:23:25,646 [INFO] [Vision-Pi] [J1] current_phase_id now follows the ESP32 health topic
+2026-11-15 19:23:25,647 [INFO] [Vision-Pi] [J2] current_phase_id now follows the ESP32 health topic
+2026-11-15 19:23:25,649 [INFO] [Vision-Pi] [J3] current_phase_id now follows the ESP32 health topic
+2026-11-15 19:23:25,650 [INFO] [Vision-Pi] [J4] current_phase_id now follows the ESP32 health topic
+2026-11-15 19:23:25,651 [INFO] [Vision-Pi] [J5] current_phase_id now follows the ESP32 health topic
+2026-11-15 19:23:34,750 [INFO] [Vision-Pi] Runtime: processed 10.02 fps (102 ok / 0 failed in 10.1s) | capture p50/p95 0.5/0.6 ms | inference p50/p95 31.6/36.2 ms | total p50/p95 32.7/38.0 ms | age_at_publish p50/p95 39.8/41.8 ms | temp None C, throttled None, 5V None
+2026-11-15 19:23:44,752 [INFO] [Vision-Pi] Runtime: processed 10.01 fps (202 ok / 0 failed in 20.1s) | capture p50/p95 0.5/0.9 ms | inference p50/p95 31.5/36.2 ms | total p50/p95 32.5/38.0 ms | age_at_publish p50/p95 39.9/43.3 ms | temp None C, throttled None, 5V None
+2026-11-15 19:23:54,654 [WARNING] [Vision-Pi] J2_E_IN: ROI shows no texture (covered, blinded or dark): confidence 0 while it lasts, its '0 vehicles' is unknown, not empty
+2026-11-15 19:23:54,759 [INFO] [Vision-Pi] Runtime: processed 10.0 fps (300 ok / 0 failed in 30.0s) | capture p50/p95 0.5/0.9 ms | inference p50/p95 31.4/35.4 ms | total p50/p95 32.5/36.8 ms | age_at_publish p50/p95 40.5/43.8 ms | temp None C, throttled None, 5V None
+2026-11-15 19:24:04,860 [INFO] [Vision-Pi] Runtime: processed 10.0 fps (300 ok / 0 failed in 30.0s) | capture p50/p95 0.5/0.9 ms | inference p50/p95 31.3/35.1 ms | total p50/p95 32.3/36.2 ms | age_at_publish p50/p95 40.7/44.2 ms | temp None C, throttled None, 5V None
+2026-11-15 19:24:14,860 [INFO] [Vision-Pi] Runtime: processed 10.0 fps (301 ok / 0 failed in 30.0s) | capture p50/p95 0.5/0.8 ms | inference p50/p95 31.2/34.5 ms | total p50/p95 32.2/35.4 ms | age_at_publish p50/p95 40.8/43.8 ms | temp None C, throttled None, 5V None
+2026-11-15 19:24:24,648 [INFO] [Vision-Pi] J2_E_IN: ROI visible again
+2026-11-15 19:24:24,956 [INFO] [Vision-Pi] Runtime: processed 10.0 fps (301 ok / 0 failed in 30.0s) | capture p50/p95 0.5/0.8 ms | inference p50/p95 31.0/34.6 ms | total p50/p95 32.1/35.5 ms | age_at_publish p50/p95 40.1/41.7 ms | temp None C, throttled None, 5V None
+2026-11-15 19:24:35,059 [INFO] [Vision-Pi] Runtime: processed 10.0 fps (301 ok / 0 failed in 30.0s) | capture p50/p95 0.5/0.9 ms | inference p50/p95 31.0/35.4 ms | total p50/p95 32.0/37.0 ms | age_at_publish p50/p95 40.1/44.6 ms | temp None C, throttled None, 5V None
+2026-11-15 19:24:45,153 [INFO] [Vision-Pi] Runtime: processed 10.01 fps (301 ok / 0 failed in 30.0s) | capture p50/p95 0.5/0.9 ms | inference p50/p95 30.8/36.7 ms | total p50/p95 31.7/37.8 ms | age_at_publish p50/p95 39.3/46.5 ms | temp None C, throttled None, 5V None
+2026-11-15 19:24:49,281 [INFO] [Vision-Pi] Stopping Raspberry Pi Vision Perception Service...
+2026-11-15 19:24:49,282 [INFO] [Vision-Pi] Perception Engine stopped safely.

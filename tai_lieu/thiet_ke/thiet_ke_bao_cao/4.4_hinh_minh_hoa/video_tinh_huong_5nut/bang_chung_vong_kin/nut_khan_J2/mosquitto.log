@@ -1,0 +1,28 @@
+1794761095: Info: running mosquitto as user: dominhhien.
+1794761095: mosquitto version 2.1.2 starting
+1794761095: Config loaded from ../thiet_ke_bao_cao/4.4_hinh_minh_hoa/video_tinh_huong_5nut/bang_chung_vong_kin/nut_khan_J2/mosquitto.conf.
+1794761095: Bridge support available.
+1794761095: Persistence support available.
+1794761095: TLS support available.
+1794761095: TLS-PSK support available.
+1794761095: Websockets support available.
+1794761095: Opening ipv4 listen socket on port 18830.
+1794761095: mosquitto version 2.1.2 running
+1794761096: New connection from 127.0.0.1:52076 on port 18830.
+1794761096: New client connected from 127.0.0.1:52076 as auto-AE50EE48-C34F-94D2-6C83-9D512B43F8B9 (p4, c1, k60).
+1794761096: New connection from 127.0.0.1:52077 on port 18830.
+1794761096: New connection from 127.0.0.1:52078 on port 18830.
+1794761096: New client connected from 127.0.0.1:52077 as ESP32_Sim_J4 (p4, c1, k30).
+1794761096: New client connected from 127.0.0.1:52078 as ESP32_Sim_J5 (p4, c1, k30).
+1794761096: New connection from 127.0.0.1:52083 on port 18830.
+1794761096: New client connected from 127.0.0.1:52083 as ESP32_Sim_J2 (p4, c1, k30).
+1794761096: New connection from 127.0.0.1:52086 on port 18830.
+1794761096: New client connected from 127.0.0.1:52086 as ESP32_Sim_J1 (p4, c1, k30).
+1794761096: New connection from 127.0.0.1:52089 on port 18830.
+1794761096: New client connected from 127.0.0.1:52089 as ESP32_Sim_J3 (p4, c1, k30).
+1794761096: New connection from 127.0.0.1:52094 on port 18830.
+1794761096: New client connected from 127.0.0.1:52094 as graph-control-service (p4, c1, k60).
+1794761099: New connection from 127.0.0.1:52105 on port 18830.
+1794761099: New client connected from 127.0.0.1:52105 as vision-raspberry-pi-service (p4, c1, k60).
+1794761143: Client vision-raspberry-pi-service [127.0.0.1:52105] disconnected.
+1794761151: mosquitto version 2.1.2 terminating

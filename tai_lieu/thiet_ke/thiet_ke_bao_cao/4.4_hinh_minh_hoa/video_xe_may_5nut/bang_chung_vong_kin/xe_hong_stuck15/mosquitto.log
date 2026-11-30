@@ -1,0 +1,28 @@
+1794840162: Info: running mosquitto as user: dominhhien.
+1794840162: mosquitto version 2.1.2 starting
+1794840162: Config loaded from /Users/dominhhien/Documents/AI/VEDC/vedc-traffic-flow/../thiet_ke_bao_cao/4.4_hinh_minh_hoa/video_xe_may_5nut/bang_chung_vong_kin/xe_hong_stuck15/mosquitto.conf.
+1794840162: Bridge support available.
+1794840162: Persistence support available.
+1794840162: TLS support available.
+1794840162: TLS-PSK support available.
+1794840162: Websockets support available.
+1794840162: Opening ipv4 listen socket on port 18830.
+1794840162: mosquitto version 2.1.2 running
+1794840163: New connection from 127.0.0.1:51202 on port 18830.
+1794840163: New client connected from 127.0.0.1:51202 as auto-EB2ED7D0-4FCC-7DD3-B70B-9AE95E0A94C5 (p4, c1, k60).
+1794840163: New connection from 127.0.0.1:51203 on port 18830.
+1794840163: New connection from 127.0.0.1:51204 on port 18830.
+1794840163: New connection from 127.0.0.1:51205 on port 18830.
+1794840163: New connection from 127.0.0.1:51206 on port 18830.
+1794840163: New connection from 127.0.0.1:51207 on port 18830.
+1794840163: New client connected from 127.0.0.1:51203 as ESP32_Sim_J5 (p4, c1, k30).
+1794840163: New client connected from 127.0.0.1:51204 as ESP32_Sim_J2 (p4, c1, k30).
+1794840163: New client connected from 127.0.0.1:51205 as ESP32_Sim_J1 (p4, c1, k30).
+1794840163: New client connected from 127.0.0.1:51206 as ESP32_Sim_J4 (p4, c1, k30).
+1794840163: New client connected from 127.0.0.1:51207 as ESP32_Sim_J3 (p4, c1, k30).
+1794840163: New connection from 127.0.0.1:51221 on port 18830.
+1794840163: New client connected from 127.0.0.1:51221 as graph-control-service (p4, c1, k60).
+1794840166: New connection from 127.0.0.1:51227 on port 18830.
+1794840166: New client connected from 127.0.0.1:51227 as vision-DoMinhHiens-MacBook-Pro.local-83591-ea4e939b (p4, c1, k60).
+1794840251: Client vision-DoMinhHiens-MacBook-Pro.local-83591-ea4e939b [127.0.0.1:51227] disconnected.
+1794840259: mosquitto version 2.1.2 terminating

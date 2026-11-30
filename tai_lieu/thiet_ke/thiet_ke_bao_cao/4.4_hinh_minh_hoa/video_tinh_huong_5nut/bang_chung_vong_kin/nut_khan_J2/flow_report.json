@@ -1,0 +1,541 @@
+{
+  "result": "PASS",
+  "messages": 759,
+  "span_s": 51.6,
+  "checks": [
+    {
+      "name": "telemetry",
+      "node": "J1",
+      "status": "PASS",
+      "detail": "43 msgs, 1.00 Hz, 0 gap(s) > 3 s"
+    },
+    {
+      "name": "commands",
+      "node": "J1",
+      "status": "PASS",
+      "detail": "43 commands for 43 confident telemetry"
+    },
+    {
+      "name": "acks",
+      "node": "J1",
+      "status": "PASS",
+      "detail": "{'ACCEPTED': 21, 'REJECTED': 3, 'APPLIED': 22}; unanswered=0"
+    },
+    {
+      "name": "switch_timing",
+      "node": "J1",
+      "status": "PASS",
+      "detail": "3 switch(es), ACCEPTED->APPLIED 5.01-5.04 s (expect 3.5-6.5)"
+    },
+    {
+      "name": "fallback",
+      "node": "J1",
+      "status": "PASS",
+      "detail": "1 fallback entr(y/ies)"
+    },
+    {
+      "name": "blind_commands",
+      "node": "J1",
+      "status": "PASS",
+      "detail": "0 of 0 blind telemetry (camera lost) answered with a command"
+    },
+    {
+      "name": "phase_agreement",
+      "node": "J1",
+      "status": "PASS",
+      "detail": "telemetry current_phase_id == ESP32 phase in 40/40"
+    },
+    {
+      "name": "outages",
+      "node": "J1",
+      "status": "PASS",
+      "detail": "no outage"
+    },
+    {
+      "name": "faults",
+      "node": "J1",
+      "status": "PASS",
+      "detail": "2 event(s) {'ERR_MIN_GREEN_VIOLATION': 1, 'ERR_COORDINATOR_TIMEOUT': 1}"
+    },
+    {
+      "name": "device_status",
+      "node": "J1",
+      "status": "PASS",
+      "detail": "no SAFE_STOP/OFFLINE"
+    },
+    {
+      "name": "telemetry",
+      "node": "J2",
+      "status": "PASS",
+      "detail": "43 msgs, 1.00 Hz, 0 gap(s) > 3 s"
+    },
+    {
+      "name": "commands",
+      "node": "J2",
+      "status": "PASS",
+      "detail": "43 commands for 43 confident telemetry"
+    },
+    {
+      "name": "acks",
+      "node": "J2",
+      "status": "PASS",
+      "detail": "{'ACCEPTED': 12, 'APPLIED': 9, 'REJECTED': 23}; unanswered=0"
+    },
+    {
+      "name": "switch_timing",
+      "node": "J2",
+      "status": "PASS",
+      "detail": "1 switch(es), ACCEPTED->APPLIED 5.02-5.02 s (expect 3.5-6.5)"
+    },
+    {
+      "name": "fallback",
+      "node": "J2",
+      "status": "PASS",
+      "detail": "1 fallback entr(y/ies)"
+    },
+    {
+      "name": "blind_commands",
+      "node": "J2",
+      "status": "PASS",
+      "detail": "0 of 0 blind telemetry (camera lost) answered with a command"
+    },
+    {
+      "name": "phase_agreement",
+      "node": "J2",
+      "status": "PASS",
+      "detail": "telemetry current_phase_id == ESP32 phase in 42/42"
+    },
+    {
+      "name": "outages",
+      "node": "J2",
+      "status": "PASS",
+      "detail": "no outage"
+    },
+    {
+      "name": "faults",
+      "node": "J2",
+      "status": "PASS",
+      "detail": "4 event(s) {'ERR_SAFE_STOP_ENGAGED': 1, 'ERR_SAFE_STOP_RELEASED': 1, 'ERR_MIN_GREEN_VIOLATION': 1, 'ERR_COORDINATOR_TIMEOUT': 1}"
+    },
+    {
+      "name": "device_status",
+      "node": "J2",
+      "status": "WARN",
+      "detail": "SAFE_STOP/OFFLINE at [(12.0, 'SAFE_STOP'), (15.0, 'SAFE_STOP'), (20.0, 'SAFE_STOP'), (25.1, 'SAFE_STOP')]"
+    },
+    {
+      "name": "telemetry",
+      "node": "J3",
+      "status": "PASS",
+      "detail": "43 msgs, 1.00 Hz, 0 gap(s) > 3 s"
+    },
+    {
+      "name": "commands",
+      "node": "J3",
+      "status": "PASS",
+      "detail": "43 commands for 43 confident telemetry"
+    },
+    {
+      "name": "acks",
+      "node": "J3",
+      "status": "PASS",
+      "detail": "{'ACCEPTED': 14, 'APPLIED': 31}; unanswered=0"
+    },
+    {
+      "name": "switch_timing",
+      "node": "J3",
+      "status": "PASS",
+      "detail": "2 switch(es), ACCEPTED->APPLIED 5.01-5.02 s (expect 3.5-6.5)"
+    },
+    {
+      "name": "fallback",
+      "node": "J3",
+      "status": "PASS",
+      "detail": "1 fallback entr(y/ies)"
+    },
+    {
+      "name": "blind_commands",
+      "node": "J3",
+      "status": "PASS",
+      "detail": "0 of 0 blind telemetry (camera lost) answered with a command"
+    },
+    {
+      "name": "phase_agreement",
+      "node": "J3",
+      "status": "PASS",
+      "detail": "telemetry current_phase_id == ESP32 phase in 42/42"
+    },
+    {
+      "name": "outages",
+      "node": "J3",
+      "status": "PASS",
+      "detail": "no outage"
+    },
+    {
+      "name": "faults",
+      "node": "J3",
+      "status": "PASS",
+      "detail": "1 event(s) {'ERR_COORDINATOR_TIMEOUT': 1}"
+    },
+    {
+      "name": "device_status",
+      "node": "J3",
+      "status": "PASS",
+      "detail": "no SAFE_STOP/OFFLINE"
+    },
+    {
+      "name": "telemetry",
+      "node": "J4",
+      "status": "PASS",
+      "detail": "43 msgs, 1.00 Hz, 0 gap(s) > 3 s"
+    },
+    {
+      "name": "commands",
+      "node": "J4",
+      "status": "PASS",
+      "detail": "43 commands for 43 confident telemetry"
+    },
+    {
+      "name": "acks",
+      "node": "J4",
+      "status": "PASS",
+      "detail": "{'ACCEPTED': 23, 'APPLIED': 20, 'REJECTED': 3}; unanswered=0"
+    },
+    {
+      "name": "switch_timing",
+      "node": "J4",
+      "status": "PASS",
+      "detail": "3 switch(es), ACCEPTED->APPLIED 5.01-5.06 s (expect 3.5-6.5)"
+    },
+    {
+      "name": "fallback",
+      "node": "J4",
+      "status": "PASS",
+      "detail": "1 fallback entr(y/ies)"
+    },
+    {
+      "name": "blind_commands",
+      "node": "J4",
+      "status": "PASS",
+      "detail": "0 of 0 blind telemetry (camera lost) answered with a command"
+    },
+    {
+      "name": "phase_agreement",
+      "node": "J4",
+      "status": "PASS",
+      "detail": "telemetry current_phase_id == ESP32 phase in 40/40"
+    },
+    {
+      "name": "outages",
+      "node": "J4",
+      "status": "PASS",
+      "detail": "no outage"
+    },
+    {
+      "name": "faults",
+      "node": "J4",
+      "status": "PASS",
+      "detail": "2 event(s) {'ERR_MIN_GREEN_VIOLATION': 1, 'ERR_COORDINATOR_TIMEOUT': 1}"
+    },
+    {
+      "name": "device_status",
+      "node": "J4",
+      "status": "PASS",
+      "detail": "no SAFE_STOP/OFFLINE"
+    },
+    {
+      "name": "telemetry",
+      "node": "J5",
+      "status": "PASS",
+      "detail": "43 msgs, 1.00 Hz, 0 gap(s) > 3 s"
+    },
+    {
+      "name": "commands",
+      "node": "J5",
+      "status": "PASS",
+      "detail": "43 commands for 43 confident telemetry"
+    },
+    {
+      "name": "acks",
+      "node": "J5",
+      "status": "PASS",
+      "detail": "{'ACCEPTED': 19, 'REJECTED': 4, 'APPLIED': 23}; unanswered=0"
+    },
+    {
+      "name": "switch_timing",
+      "node": "J5",
+      "status": "PASS",
+      "detail": "3 switch(es), ACCEPTED->APPLIED 5.03-5.04 s (expect 3.5-6.5)"
+    },
+    {
+      "name": "fallback",
+      "node": "J5",
+      "status": "PASS",
+      "detail": "1 fallback entr(y/ies)"
+    },
+    {
+      "name": "blind_commands",
+      "node": "J5",
+      "status": "PASS",
+      "detail": "0 of 0 blind telemetry (camera lost) answered with a command"
+    },
+    {
+      "name": "phase_agreement",
+      "node": "J5",
+      "status": "PASS",
+      "detail": "telemetry current_phase_id == ESP32 phase in 41/41"
+    },
+    {
+      "name": "outages",
+      "node": "J5",
+      "status": "PASS",
+      "detail": "no outage"
+    },
+    {
+      "name": "faults",
+      "node": "J5",
+      "status": "PASS",
+      "detail": "2 event(s) {'ERR_MIN_GREEN_VIOLATION': 1, 'ERR_COORDINATOR_TIMEOUT': 1}"
+    },
+    {
+      "name": "device_status",
+      "node": "J5",
+      "status": "PASS",
+      "detail": "no SAFE_STOP/OFFLINE"
+    }
+  ],
+  "nodes": {
+    "J1": {
+      "telemetry": 43,
+      "blind_telemetry": 0,
+      "commands": 43,
+      "command_targets": {
+        "J1_PHASE_NS": 25,
+        "J1_PHASE_EW": 18
+      },
+      "ack_statuses": {
+        "ACCEPTED": 21,
+        "REJECTED": 3,
+        "APPLIED": 22
+      },
+      "green_switches": 4,
+      "green_s": {
+        "J1_PHASE_NS": 18.5,
+        "J1_PHASE_EW": 9.1
+      },
+      "green_starts": [
+        [
+          9.0,
+          "J1_PHASE_NS"
+        ],
+        [
+          26.5,
+          "J1_PHASE_EW"
+        ],
+        [
+          36.6,
+          "J1_PHASE_NS"
+        ],
+        [
+          47.6,
+          "J1_PHASE_EW"
+        ]
+      ],
+      "fallback_entries": [
+        51.56
+      ],
+      "outages": [],
+      "faults": {
+        "ERR_MIN_GREEN_VIOLATION": 1,
+        "ERR_COORDINATOR_TIMEOUT": 1
+      }
+    },
+    "J2": {
+      "telemetry": 43,
+      "blind_telemetry": 0,
+      "commands": 43,
+      "command_targets": {
+        "J2_PHASE_NS": 10,
+        "J2_PHASE_EW": 33
+      },
+      "ack_statuses": {
+        "ACCEPTED": 12,
+        "APPLIED": 9,
+        "REJECTED": 23
+      },
+      "green_switches": 2,
+      "green_s": {
+        "J2_PHASE_NS": 27.5,
+        "J2_PHASE_EW": 10.0
+      },
+      "green_starts": [
+        [
+          9.0,
+          "J2_PHASE_NS"
+        ],
+        [
+          41.6,
+          "J2_PHASE_EW"
+        ]
+      ],
+      "fallback_entries": [
+        51.57
+      ],
+      "outages": [],
+      "faults": {
+        "ERR_SAFE_STOP_ENGAGED": 1,
+        "ERR_SAFE_STOP_RELEASED": 1,
+        "ERR_MIN_GREEN_VIOLATION": 1,
+        "ERR_COORDINATOR_TIMEOUT": 1
+      }
+    },
+    "J3": {
+      "telemetry": 43,
+      "blind_telemetry": 0,
+      "commands": 43,
+      "command_targets": {
+        "J3_PHASE_NS": 31,
+        "J3_PHASE_EW": 12
+      },
+      "ack_statuses": {
+        "ACCEPTED": 14,
+        "APPLIED": 31
+      },
+      "green_switches": 3,
+      "green_s": {
+        "J3_PHASE_NS": 25.5,
+        "J3_PHASE_EW": 7.0
+      },
+      "green_starts": [
+        [
+          9.0,
+          "J3_PHASE_NS"
+        ],
+        [
+          37.6,
+          "J3_PHASE_EW"
+        ],
+        [
+          49.6,
+          "J3_PHASE_NS"
+        ]
+      ],
+      "fallback_entries": [
+        51.56
+      ],
+      "outages": [],
+      "faults": {
+        "ERR_COORDINATOR_TIMEOUT": 1
+      }
+    },
+    "J4": {
+      "telemetry": 43,
+      "blind_telemetry": 0,
+      "commands": 43,
+      "command_targets": {
+        "J4_PHASE_NS": 18,
+        "J4_PHASE_EW": 25
+      },
+      "ack_statuses": {
+        "ACCEPTED": 23,
+        "APPLIED": 20,
+        "REJECTED": 3
+      },
+      "green_switches": 4,
+      "green_s": {
+        "J4_PHASE_NS": 11.5,
+        "J4_PHASE_EW": 16.0
+      },
+      "green_starts": [
+        [
+          9.0,
+          "J4_PHASE_NS"
+        ],
+        [
+          19.6,
+          "J4_PHASE_EW"
+        ],
+        [
+          30.6,
+          "J4_PHASE_NS"
+        ],
+        [
+          41.6,
+          "J4_PHASE_EW"
+        ]
+      ],
+      "fallback_entries": [
+        51.56
+      ],
+      "outages": [],
+      "faults": {
+        "ERR_MIN_GREEN_VIOLATION": 1,
+        "ERR_COORDINATOR_TIMEOUT": 1
+      }
+    },
+    "J5": {
+      "telemetry": 43,
+      "blind_telemetry": 0,
+      "commands": 43,
+      "command_targets": {
+        "J5_PHASE_NS": 26,
+        "J5_PHASE_EW": 17
+      },
+      "ack_statuses": {
+        "ACCEPTED": 19,
+        "REJECTED": 4,
+        "APPLIED": 23
+      },
+      "green_switches": 4,
+      "green_s": {
+        "J5_PHASE_NS": 20.6,
+        "J5_PHASE_EW": 7.0
+      },
+      "green_starts": [
+        [
+          9.0,
+          "J5_PHASE_NS"
+        ],
+        [
+          28.6,
+          "J5_PHASE_EW"
+        ],
+        [
+          39.6,
+          "J5_PHASE_NS"
+        ],
+        [
+          50.6,
+          "J5_PHASE_EW"
+        ]
+      ],
+      "fallback_entries": [
+        51.57
+      ],
+      "outages": [],
+      "faults": {
+        "ERR_MIN_GREEN_VIOLATION": 1,
+        "ERR_COORDINATOR_TIMEOUT": 1
+      }
+    }
+  },
+  "vision": {
+    "status": "HEALTHY",
+    "mode": null,
+    "phase_source": {
+      "J1": "esp32_health",
+      "J2": "esp32_health",
+      "J3": "esp32_health",
+      "J4": "esp32_health",
+      "J5": "esp32_health"
+    },
+    "active_nodes": [
+      "J1",
+      "J2",
+      "J3",
+      "J4",
+      "J5"
+    ],
+    "final_status": "OFFLINE"
+  }
+}

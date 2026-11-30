@@ -1,0 +1,33 @@
+1794756534: Info: running mosquitto as user: dominhhien.
+1794756534: mosquitto version 2.1.2 starting
+1794756534: Config loaded from /Users/dominhhien/Documents/AI/VEDC/vedc-traffic-flow/../thiet_ke_bao_cao/4.4_hinh_minh_hoa/video_tinh_huong_5nut/bang_chung_vong_kin/nut_hong_J3_wifi_drop/mosquitto.conf.
+1794756534: Bridge support available.
+1794756534: Persistence support available.
+1794756534: TLS support available.
+1794756534: TLS-PSK support available.
+1794756534: Websockets support available.
+1794756534: Opening ipv4 listen socket on port 18830.
+1794756534: mosquitto version 2.1.2 running
+1794756534: New connection from 127.0.0.1:61378 on port 18830.
+1794756534: New client connected from 127.0.0.1:61378 as auto-6C699CE8-A12F-C4ED-B0E6-1BE4187F17F2 (p4, c1, k60).
+1794756534: New connection from 127.0.0.1:61379 on port 18830.
+1794756534: New connection from 127.0.0.1:61380 on port 18830.
+1794756534: New connection from 127.0.0.1:61382 on port 18830.
+1794756534: New connection from 127.0.0.1:61383 on port 18830.
+1794756534: New connection from 127.0.0.1:61381 on port 18830.
+1794756534: New client connected from 127.0.0.1:61379 as ESP32_Sim_J3 (p4, c1, k30).
+1794756534: New client connected from 127.0.0.1:61382 as ESP32_Sim_J1 (p4, c1, k30).
+1794756534: New client connected from 127.0.0.1:61380 as ESP32_Sim_J4 (p4, c1, k30).
+1794756534: New client connected from 127.0.0.1:61383 as ESP32_Sim_J5 (p4, c1, k30).
+1794756534: New client connected from 127.0.0.1:61381 as ESP32_Sim_J2 (p4, c1, k30).
+1794756534: New connection from 127.0.0.1:61396 on port 18830.
+1794756534: New client connected from 127.0.0.1:61396 as graph-control-service (p4, c1, k60).
+1794756537: New connection from 127.0.0.1:61402 on port 18830.
+1794756537: New client connected from 127.0.0.1:61402 as vision-raspberry-pi-service (p4, c1, k60).
+1794756584: Client ESP32_Sim_J3 [127.0.0.1:61379] disconnected: connection closed by client.
+1794756584: Client ESP32_Sim_J3 [127.0.0.1:61379] disconnected: connection closed by client.
+1794756614: New connection from 127.0.0.1:61487 on port 18830.
+1794756614: New client connected from 127.0.0.1:61487 as ESP32_Sim_J3 (p4, c1, k30).
+1794756647: Client vision-raspberry-pi-service [127.0.0.1:61402] disconnected.
+1794756647: Client vision-raspberry-pi-service [127.0.0.1:61402] disconnected: connection closed by client.
+1794756655: mosquitto version 2.1.2 terminating
