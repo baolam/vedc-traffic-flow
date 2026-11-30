@@ -169,7 +169,12 @@ def generate_sumo_routes(
     fleet_weights = ["motorcycle"] * 50 + ["car"] * 20 + ["blue_car"] * 15 + ["taxi"] * 6 + ["bus"] * 5 + ["truck"] * 4
 
     for flow_id, rate in flows.items():
-        route_id, edges = route_defs[flow_id]
+        route_def = route_defs.get(flow_id)
+        if route_def is None:
+            # Shared scenario profiles (balanced, directional_surge, ...) also carry a 5th
+            # junction's flow rates for tabletop_5nut_v1; this 4-junction net has no route for it.
+            continue
+        route_id, edges = route_def
         t = 0.0
         while t < duration_s:
             u = rng.random()

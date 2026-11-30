@@ -1,0 +1,6 @@
+# YOLO11 fine-tune training outputs, dataset and large weights
+dataset/
+runs/
+export/
+*.zip
+*.log
