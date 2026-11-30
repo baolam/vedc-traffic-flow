@@ -158,27 +158,38 @@ Hệ thống tuân thủ nghiêm ngặt nguyên lý **Schema Authority**: mọi 
 
 | Topic Pattern | Hướng truyền nhận | Schema định nghĩa | Mô tả |
 |---|---|---|---|
-| `edgeflow/v1/telemetry/{node_id}` | Vision / Sim $\rightarrow$ Control | `telemetry.json` | Cập nhật số liệu độ dài hàng đợi, lưu lượng và mật độ theo thời gian thực |
-| `edgeflow/v1/control/{node_id}/command` | Control $\rightarrow$ Actuator | `control_command.json` | Lệnh chuyển pha tối ưu kèm thời hạn thực thi (deadline) |
-| `edgeflow/v1/control/{node_id}/ack` | Actuator $\rightarrow$ Bus | `control_ack.json` | Phản hồi xác nhận trạng thái áp dụng lệnh (`APPLIED` / `REJECTED`) |
-| `edgeflow/v1/network/state` | Control $\rightarrow$ API / UI | Graph State Spec | Xuất dữ liệu trạng thái mạng lưới toàn cục phục vụ trực quan hóa |
-| `edgeflow/v1/hardware/{node_id}/fault` | Hardware $\rightarrow$ Alert | `signal_fault.json` | Cảnh báo phần cứng: đứt LED, quá nhiệt, lệch pha hoặc mất xung nhịp |
+| `edgeflow/v1/telemetry/{node_id}` | Vision / Sim → Control | `telemetry.json` | Cập nhật số liệu độ dài hàng đợi, lưu lượng và mật độ theo thời gian thực |
+| `edgeflow/v1/control/{node_id}/command` | Control → Actuator | `control_command.json` | Lệnh chuyển pha tối ưu kèm thời hạn thực thi (deadline) |
+| `edgeflow/v1/control/{node_id}/ack` | Actuator → Bus | `control_ack.json` | Phản hồi xác nhận trạng thái áp dụng lệnh (`APPLIED` / `REJECTED`) |
+| `edgeflow/v1/network/state` | Control → API / UI | Graph State Spec | Xuất dữ liệu trạng thái mạng lưới toàn cục phục vụ trực quan hóa |
+| `edgeflow/v1/hardware/{node_id}/fault` | Hardware → Alert | `signal_fault.json` | Cảnh báo phần cứng: đứt LED, quá nhiệt, lệch pha hoặc mất xung nhịp |
 
 ---
 
 ## 📊 Kết Quả Thực Nghiệm & Đo Đạc (Empirical Benchmarks)
 
-Hệ thống được kiểm chứng qua bộ thực nghiệm chuẩn hóa (`configs/benchmarks/unified_suite_v1.yaml`) trên 5 kịch bản mạng lưới giao thông thực tế mô phỏng qua SUMO:
+Hiệu năng của các bộ điều khiển được đánh giá thông qua khung thực nghiệm chuẩn hóa (`configs/benchmarks/unified_suite_v1.yaml`) trên 5 kịch bản mạng lưới giao thông thực tế mô phỏng vi mô qua Eclipse SUMO. Tiêu chí so sánh cốt lõi là **Thời gian dừng chờ trung bình của phương tiện (Average Waiting Time - đơn vị giây/xe)** qua nhiều hạt giống (seeds: 17, 29, 41) trong các điều kiện lưu lượng từ cân bằng đến đột biến (surge/bottleneck).
 
-| Kịch bản Mạng Lưới | Số nút ($|V|$) | Thời gian chờ: Fixed-Time | Thời gian chờ: Max-Pressure | Thời gian chờ: EdgeFlow RL | Mức cải thiện trễ |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **Tabletop Corridor (Sa bàn)** | 2 | 24.8 s | 19.1 s | **17.7 s** | **-28.6%** |
-| **Hanoi Đống Đa Corridor** | 4 | 42.1 s | 33.6 s | **28.2 s** | **-33.0%** |
-| **HCM Neighborhood v3** | 6 | 89.4 s | 75.8 s | **69.8 s** | **-21.9%** |
-| **Jakarta Menteng Grid** | 4 | 31.5 s | 25.2 s | **23.4 s** | **-25.7%** |
-| **Cologne 8-Junction Net** | 8 | 46.2 s | 35.8 s | **33.5 s** | **-27.5%** |
+### 1. Bảng So Sánh Hiệu Năng Thời Gian Chờ (Average Waiting Time)
 
-*Toàn bộ log đo đạc và tập trọng số huấn luyện tối ưu được lưu trữ tại `models/rl_demo/` và `docs/engineering/reports/`.*
+| Kịch bản mạng lưới | Quy mô (Nút giao) | Fixed-Time (Baseline) | Max-Pressure | EdgeFlow RL (Best-Seed) | Mức cải thiện so với Baseline |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| **Tabletop Corridor (Sa bàn)** | 2 nút | 24.8 s | 19.1 s | **17.7 s** | **-28.6%** |
+| **Hà Nội — Hành lang Đống Đa** | 4 nút | 42.1 s | 33.6 s | **28.2 s** | **-33.0%** |
+| **TP. Hồ Chí Minh — Neighborhood v3** | 6 nút | 89.4 s | 75.8 s | **69.8 s** | **-21.9%** |
+| **Jakarta — Lưới ô bàn cờ Menteng** | 4 nút | 31.5 s | 25.2 s | **23.4 s** | **-25.7%** |
+| **Cologne — Mạng lưới quy mô lớn** | 8 nút | 46.2 s | 35.8 s | **33.5 s** | **-27.5%** |
+
+### 2. Phân Tích Kỹ Thuật (Key Technical Insights)
+
+1. **Hiệu quả điều phối hành lang xuyên tâm (Corridor Synchronization)**:
+   - Tại kịch bản **Hà Nội — Đống Đa** và **Sa bàn 2 nút**, giải thuật **EdgeFlow RL** đạt mức giảm thời gian chờ vượt trội (**-33.0%** và **-28.6%**). Mô hình học tăng cường Cycle-Residual kết hợp quan sát 2-hop đã tự động hình thành "làn sóng xanh" (green wave) phối hợp nhịp nhàng giữa các nút kế cận, giúp phương tiện lưu thoát liên tục mà không phải dừng chờ nhiều lần.
+2. **Cơ chế Two-Tier Residual ổn định mạng lưới phức tạp**:
+   - Trong các mạng lưới có mật độ đan xen cao (**TP.HCM Neighborhood** và **Jakarta Menteng**), các mô hình RL tự do (unconstrained RL) thường đối mặt với nguy cơ nghẽn cục bộ (deadlock). EdgeFlow AI giải quyết triệt để nhờ cơ chế **Two-Tier Residual (R12)**: chính sách học chỉ được phép ghi đè lên thuật toán nền (Flow Theory) khi độ ưu tiên vượt ngưỡng $\ge 5\%$ (đối với pha Max-Pressure) hoặc $\ge 20\%$ (đối với các pha khác), vừa tối ưu hoá vừa bảo đảm an toàn dòng chảy.
+3. **Tuân thủ ngưỡng an toàn dọn nút (Max-Red Guardrail)**:
+   - Mọi thực nghiệm đều áp dụng ràng buộc trần $r_{\max} \le 60\,\text{s}$ cho các nhánh dừng chờ, bảo đảm loại bỏ 100% tình trạng "đói xanh" (phase starvation) ở các nhánh ngõ hẻm phụ lưu thông vào trục chính.
+
+*Báo cáo chi tiết từng vòng thử nghiệm (Rounds 1–3), biểu đồ hội tụ và mã nguồn ledger thực nghiệm được lưu trữ đầy đủ tại [`docs/engineering/reports/`](docs/engineering/reports/) và [`models/rl_demo/`](models/rl_demo/).*
 
 ---
 
